@@ -2,6 +2,44 @@
 
 The manifest sets the graph vocabulary and presentation. YAML files below a dataset directory contribute arrays of `nodes`, `edges` and `sources`. Add to the appropriate directory or create a small YAML file for your contribution. Git reviews the YAML. The compiler assembles it into a versioned JSON graph.
 
+## Add your startup
+
+1. Fork [Cyberverse](https://github.com/kerbelp/cyberverse/fork) and check the [company list](../datasets/cybersecurity/companies) for an existing entry.
+2. Add a file such as `datasets/cybersecurity/companies/your-startup.yaml`. Include your company, one product, and a public source that supports what the product does. Choose an existing ID from the [capability list](../datasets/cybersecurity/categories/capabilities.yaml).
+3. Run `pnpm install --frozen-lockfile`, `pnpm data`, and `pnpm test` from the repository root. Open a pull request against `main` and link your source in the PR description.
+
+A single file can contain the company, product, evidence, and relationships. Replace all example values with your own.
+
+```yaml
+nodes:
+  - id: example-security
+    type: company
+    name: Example Security
+    attributes:
+      website: https://example.com/
+  - id: example-cloud
+    type: product
+    name: Example Cloud
+    sources: [example-cloud-docs]
+edges:
+  - from: example-cloud
+    to: example-security
+    type: developed-by
+    status: documented
+    reason: The product page identifies Example Security as the vendor.
+    sources: [example-cloud-docs]
+  - from: example-cloud
+    to: cnapp
+    type: provides
+    status: documented
+    reason: The product documentation describes its cloud-native application protection features.
+    sources: [example-cloud-docs]
+sources:
+  - id: example-cloud-docs
+    title: Example Cloud product documentation
+    url: https://example.com/product
+```
+
 ## Entity records
 
 - Use lowercase, hyphenated IDs. Preserve an ID when an entity changes name and put the previous name in `aliases`.

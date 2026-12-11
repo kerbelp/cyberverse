@@ -39,6 +39,8 @@ For a browser smoke test, start `pnpm preview --port 4320` and run `pnpm test:br
 
 ## Contribute data
 
+[Add your startup to the atlas](docs/contributing-data.md#add-your-startup). Start with your company, one product, and a public source.
+
 The initial catalog contains 9 domains, 26 categories, 33 companies, and 55 products. Vendor statements, editorial categories, and inferred capability overlap are identified in the data. Market and financial metrics remain optional. The biotechnology records are fictional examples.
 
 Edit the YAML in [datasets/cybersecurity](datasets/cybersecurity), run `pnpm data` and `pnpm test`, and include a primary source for claims in your pull request. The compiled `data/<dataset>.json` files can also be consumed independently of the app.

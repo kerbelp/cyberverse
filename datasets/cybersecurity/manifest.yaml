@@ -1,0 +1,39 @@
+version: 1
+id: cybersecurity
+name: Cyberverse
+overviewTitle: The cybersecurity universe
+overview: Explore the domains, companies and products shaping security. Select a galaxy to begin.
+roots:
+  - application-security
+  - cloud-security
+  - security-operations
+  - identity-security
+  - network-security
+  - endpoint-security
+  - data-security
+  - ai-security
+  - resilience-and-recovery
+display:
+  domain: { label: Domain, plural: Domains, glyph: galaxy, color: '#9ba9ff' }
+  category: { label: Category, plural: Categories, glyph: star, color: '#f4db9c' }
+  company: { label: Company, plural: Companies, glyph: planet, color: '#84bdfc' }
+  product: { label: Product, plural: Products, glyph: moon, color: '#c7b6e8' }
+edgeTypes:
+  belongs-to: Part of
+  developed-by: Developed by
+  provides: Provides
+  acquired-by: Acquired by
+  competes-with: Competes with
+  integrates-with: Integrates with
+  replaces: Replaces
+  open-source-alternative-to: Open-source alternative to
+placements:
+  - { parent: domain, child: category, edge: belongs-to, direction: incoming }
+  - parent: category
+    child: company
+    edge: provides
+    direction: incoming
+    via: { edge: developed-by, direction: outgoing }
+  - { parent: company, child: product, edge: developed-by, direction: incoming }
+overlap: { entity: product, capability: category, edge: provides }
+sizing: { type: company, label: Category coverage, edge: developed-by, via: provides }

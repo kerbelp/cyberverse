@@ -1,0 +1,24 @@
+nodes:
+  - { id: immunology, type: field, name: Immunology, position: [-21, 7, 1] }
+  - { id: neuroscience, type: field, name: Neuroscience, position: [20, 9, -2], color: '#9f83ed' }
+  - { id: precision-medicine, type: field, name: Precision Medicine, position: [0, -12, 2], color: '#e0bc73' }
+  - { id: research-area-a, type: therapy, name: Immune Research A }
+  - { id: research-area-b, type: therapy, name: Neural Research B }
+  - { id: research-area-c, type: therapy, name: Precision Research C }
+  - { id: aster-research, type: lab, name: Aster Research }
+  - { id: lantern-research, type: lab, name: Lantern Research }
+  - { id: cardamom-research, type: lab, name: Cardamom Research }
+  - { id: aster-a, type: candidate, name: Aster A }
+  - { id: lantern-b, type: candidate, name: Lantern B }
+  - { id: cardamom-c, type: candidate, name: Cardamom C }
+edges:
+  - { from: immunology, to: research-area-a, type: studies, status: illustrative, reason: Fictional research placement. }
+  - { from: neuroscience, to: research-area-b, type: studies, status: illustrative, reason: Fictional research placement. }
+  - { from: precision-medicine, to: research-area-c, type: studies, status: illustrative, reason: Fictional research placement. }
+  - { from: aster-a, to: aster-research, type: created-by, status: illustrative, reason: Fictional organization assignment. }
+  - { from: lantern-b, to: lantern-research, type: created-by, status: illustrative, reason: Fictional organization assignment. }
+  - { from: cardamom-c, to: cardamom-research, type: created-by, status: illustrative, reason: Fictional organization assignment. }
+  - { from: aster-a, to: research-area-a, type: targets, status: illustrative, reason: Fictional candidate assignment. }
+  - { from: aster-a, to: research-area-b, type: targets, status: illustrative, reason: Fictional cross-field assignment. }
+  - { from: lantern-b, to: research-area-b, type: targets, status: illustrative, reason: Fictional candidate assignment. }
+  - { from: cardamom-c, to: research-area-c, type: targets, status: illustrative, reason: Fictional candidate assignment. }

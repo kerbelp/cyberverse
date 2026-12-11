@@ -1,0 +1,55 @@
+nodes:
+  - id: application-security
+    type: domain
+    name: Application Security
+    summary: Protect software from design and development through deployment.
+    color: '#a18bff'
+    position: [-22, 9, 1]
+  - id: cloud-security
+    type: domain
+    name: Cloud Security
+    summary: Protect cloud infrastructure, workloads and configurations across environments.
+    color: '#57caff'
+    position: [1, 15, -5]
+  - id: security-operations
+    type: domain
+    name: Security Operations
+    summary: Detect, investigate and respond to threats across an organization.
+    color: '#f2a16a'
+    position: [23, 9, -1]
+  - id: identity-security
+    type: domain
+    name: Identity Security
+    summary: Control access and reduce risks around user and workload identities.
+    color: '#67dbc7'
+    position: [-30, -5, -8]
+  - id: network-security
+    type: domain
+    name: Network Security
+    summary: Protect networks and the traffic moving through them.
+    color: '#6f97f6'
+    position: [3, -2, 2]
+  - id: endpoint-security
+    type: domain
+    name: Endpoint Security
+    summary: Protect devices and the workloads running on them.
+    color: '#e480b8'
+    position: [31, -8, -6]
+  - id: data-security
+    type: domain
+    name: Data Security
+    summary: Discover and protect sensitive data throughout its lifecycle.
+    color: '#71cce3'
+    position: [-17, -17, -4]
+  - id: ai-security
+    type: domain
+    name: AI Security
+    summary: Protect AI applications, models and their interactions.
+    color: '#b5a3fa'
+    position: [3, -18, 0]
+  - id: resilience-and-recovery
+    type: domain
+    name: Resilience & Recovery
+    summary: Restore systems and data after a disruption.
+    color: '#f1c479'
+    position: [23, -19, -2]

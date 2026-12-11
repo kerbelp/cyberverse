@@ -1,0 +1,237 @@
+nodes:
+  - id: palo-alto-networks
+    type: company
+    name: Palo Alto Networks
+    attributes:
+      website: https://www.paloaltonetworks.com
+    sources:
+      - palo-alto-networks-official
+      - palo-alto-2026-10k
+  - id: cycode
+    type: company
+    name: Cycode
+    attributes:
+      website: https://cycode.com/
+    sources:
+      - cycode-official
+  - id: armorcode
+    type: company
+    name: ArmorCode
+    attributes:
+      website: https://www.armorcode.com/
+    sources:
+      - armorcode-official
+  - id: apiiro
+    type: company
+    name: Apiiro
+    attributes:
+      website: https://apiiro.com/
+    sources:
+      - apiiro-official
+  - id: legit-security
+    type: company
+    name: Legit Security
+    attributes:
+      website: https://www.legitsecurity.com/
+    sources:
+      - legit-security-official
+  - id: snyk
+    type: company
+    name: Snyk
+    attributes:
+      website: https://snyk.io/
+    sources:
+      - snyk-official
+  - id: veracode
+    type: company
+    name: Veracode
+    attributes:
+      website: https://www.veracode.com/
+    sources:
+      - veracode-official
+  - id: checkmarx
+    type: company
+    name: Checkmarx
+    attributes:
+      website: https://checkmarx.com/
+    sources:
+      - checkmarx-official
+  - id: port-swigger
+    type: company
+    name: PortSwigger
+    attributes:
+      website: https://portswigger.net/
+    sources:
+      - port-swigger-official
+  - id: gitguardian
+    type: company
+    name: GitGuardian
+    attributes:
+      website: https://www.gitguardian.com/
+    sources:
+      - gitguardian-official
+  - id: github
+    type: company
+    name: GitHub
+    attributes:
+      website: https://github.com/
+    sources:
+      - github-official
+      - github-ownership
+  - id: chainguard
+    type: company
+    name: Chainguard
+    attributes:
+      website: https://www.chainguard.dev/
+    sources:
+      - chainguard-official
+  - id: salt-security
+    type: company
+    name: Salt Security
+    attributes:
+      website: https://salt.security/
+    sources:
+      - salt-security-official
+  - id: wiz
+    type: company
+    name: Wiz
+    attributes:
+      website: https://www.wiz.io/
+    sources:
+      - wiz-official
+      - wiz-ownership
+  - id: microsoft
+    type: company
+    name: Microsoft
+    attributes:
+      website: https://www.microsoft.com/
+    sources:
+      - microsoft-official
+  - id: aws
+    type: company
+    name: Amazon Web Services
+    attributes:
+      website: https://aws.amazon.com/
+    sources:
+      - aws-official
+  - id: google-cloud
+    type: company
+    name: Google Cloud
+    attributes:
+      website: https://cloud.google.com/
+    sources:
+      - google-cloud-official
+  - id: splunk
+    type: company
+    name: Splunk
+    attributes:
+      website: https://www.splunk.com/
+    sources:
+      - splunk-official
+      - splunk-ownership
+  - id: elastic
+    type: company
+    name: Elastic
+    attributes:
+      website: https://www.elastic.co/
+    sources:
+      - elastic-official
+  - id: crowdstrike
+    type: company
+    name: CrowdStrike
+    attributes:
+      website: https://www.crowdstrike.com/
+    sources:
+      - crowdstrike-official
+  - id: sentinelone
+    type: company
+    name: SentinelOne
+    attributes:
+      website: https://www.sentinelone.com/
+    sources:
+      - sentinelone-official
+  - id: tenable
+    type: company
+    name: Tenable
+    attributes:
+      website: https://www.tenable.com/
+    sources:
+      - tenable-official
+  - id: censys
+    type: company
+    name: Censys
+    attributes:
+      website: https://censys.com/
+    sources:
+      - censys-official
+  - id: okta
+    type: company
+    name: Okta
+    attributes:
+      website: https://www.okta.com/
+    sources:
+      - okta-official
+  - id: auth0
+    type: company
+    name: Auth0
+    attributes:
+      website: https://auth0.com/
+    sources:
+      - auth0-official
+      - auth0-ownership
+  - id: delinea
+    type: company
+    name: Delinea
+    attributes:
+      website: https://delinea.com/
+    sources:
+      - delinea-official
+  - id: zscaler
+    type: company
+    name: Zscaler
+    attributes:
+      website: https://www.zscaler.com/
+    sources:
+      - zscaler-official
+  - id: fortinet
+    type: company
+    name: Fortinet
+    attributes:
+      website: https://www.fortinet.com/
+    sources:
+      - fortinet-official
+  - id: cisco
+    type: company
+    name: Cisco
+    attributes:
+      website: https://www.cisco.com/
+    sources:
+      - cisco-official
+  - id: varonis
+    type: company
+    name: Varonis
+    attributes:
+      website: https://www.varonis.com/
+    sources:
+      - varonis-official
+  - id: cloudflare
+    type: company
+    name: Cloudflare
+    attributes:
+      website: https://www.cloudflare.com/
+    sources:
+      - cloudflare-official
+  - id: rubrik
+    type: company
+    name: Rubrik
+    attributes:
+      website: https://www.rubrik.com/
+    sources:
+      - rubrik-official
+  - id: veeam
+    type: company
+    name: Veeam
+    attributes:
+      website: https://www.veeam.com/
+    sources:
+      - veeam-official

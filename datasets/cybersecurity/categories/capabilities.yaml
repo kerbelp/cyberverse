@@ -1,0 +1,125 @@
+nodes:
+  - id: aspm
+    type: category
+    name: Application Security Posture Management
+    shortName: ASPM
+    summary: Organizes and prioritizes application security findings across the development lifecycle.
+  - id: sast
+    type: category
+    name: Static Application Security Testing
+    shortName: SAST
+    summary: Examines source code or build artifacts for security flaws.
+  - id: dast
+    type: category
+    name: Dynamic Application Security Testing
+    shortName: DAST
+    summary: Tests security behavior in a running application.
+  - id: sca
+    type: category
+    name: Software Composition Analysis
+    shortName: SCA
+    summary: Inventories open-source components and their known risks.
+  - id: secrets-scanning
+    type: category
+    name: Secrets Scanning
+    summary: Finds exposed credentials and tokens in development assets.
+  - id: iac-security
+    type: category
+    name: Infrastructure as Code Security
+    shortName: IaC Security
+    summary: Checks infrastructure definitions for insecure configurations.
+  - id: api-security
+    type: category
+    name: API Security
+    summary: Discovers and protects application programming interfaces.
+  - id: software-supply-chain
+    type: category
+    name: Software Supply Chain Security
+    shortName: Supply Chain
+    summary: Protects dependencies, builds and software distribution.
+  - id: cnapp
+    type: category
+    name: Cloud-Native Application Protection Platform
+    shortName: CNAPP
+    summary: Combines multiple security capabilities across cloud application lifecycles.
+  - id: cspm
+    type: category
+    name: Cloud Security Posture Management
+    shortName: CSPM
+    summary: Identifies cloud configuration risks and policy drift.
+  - id: cwp
+    type: category
+    name: Cloud Workload Protection
+    shortName: CWP
+    summary: Protects compute workloads running in cloud environments.
+  - id: cdr
+    type: category
+    name: Cloud Detection and Response
+    shortName: CDR
+    summary: Detects and investigates malicious activity in cloud environments.
+  - id: siem
+    type: category
+    name: Security Information and Event Management
+    shortName: SIEM
+    summary: Aggregates and analyzes security logs from multiple systems.
+  - id: soar
+    type: category
+    name: Security Orchestration, Automation and Response
+    shortName: SOAR
+    summary: Coordinates and automates incident response workflows.
+  - id: xdr
+    type: category
+    name: Extended Detection and Response
+    shortName: XDR
+    summary: Correlates detection and response across multiple security surfaces.
+  - id: asm
+    type: category
+    name: Attack Surface Management
+    shortName: ASM
+    summary: Discovers and monitors externally exposed assets.
+  - id: vulnerability-management
+    type: category
+    name: Vulnerability Management
+    summary: Identifies and prioritizes vulnerabilities for remediation.
+  - id: ciam
+    type: category
+    name: Customer Identity and Access Management
+    shortName: CIAM
+    summary: Manages authentication and identity for customers.
+  - id: pam
+    type: category
+    name: Privileged Access Management
+    shortName: PAM
+    summary: Controls and monitors high-privilege access.
+  - id: workforce-identity
+    type: category
+    name: Workforce Identity
+    summary: Manages work account authentication and access.
+  - id: sase
+    type: category
+    name: Secure Access Service Edge
+    shortName: SASE
+    summary: Delivers networking and access security across a distributed workforce.
+  - id: ngfw
+    type: category
+    name: Next-Generation Firewall
+    shortName: NGFW
+    summary: Applies application-aware traffic inspection and policy enforcement.
+  - id: edr
+    type: category
+    name: Endpoint Detection and Response
+    shortName: EDR
+    summary: Collects endpoint telemetry for threat detection and response.
+  - id: dspm
+    type: category
+    name: Data Security Posture Management
+    shortName: DSPM
+    summary: Discovers sensitive data and identifies exposure or posture risks.
+  - id: ai-runtime
+    type: category
+    name: AI Runtime Security
+    summary: Monitors or protects AI applications during live use.
+  - id: backup
+    type: category
+    name: Cyber Recovery
+    summary: Protects backups and supports recovery after disruptive events.

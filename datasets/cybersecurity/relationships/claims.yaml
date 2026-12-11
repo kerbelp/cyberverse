@@ -1,0 +1,1196 @@
+edges:
+  - from: aspm
+    to: application-security
+    type: belongs-to
+    reason: Application Security Posture Management is grouped in this domain by the Atlas taxonomy. NIST CSF
+      provides background on categorizing cybersecurity outcomes.
+    status: inferred
+    sources:
+      - atlas-taxonomy
+  - from: sast
+    to: application-security
+    type: belongs-to
+    reason: Static Application Security Testing is grouped in this domain by the Atlas taxonomy. NIST CSF
+      provides background on categorizing cybersecurity outcomes.
+    status: inferred
+    sources:
+      - atlas-taxonomy
+  - from: dast
+    to: application-security
+    type: belongs-to
+    reason: Dynamic Application Security Testing is grouped in this domain by the Atlas taxonomy. NIST CSF
+      provides background on categorizing cybersecurity outcomes.
+    status: inferred
+    sources:
+      - atlas-taxonomy
+  - from: sca
+    to: application-security
+    type: belongs-to
+    reason: Software Composition Analysis is grouped in this domain by the Atlas taxonomy. NIST CSF provides
+      background on categorizing cybersecurity outcomes.
+    status: inferred
+    sources:
+      - atlas-taxonomy
+  - from: secrets-scanning
+    to: application-security
+    type: belongs-to
+    reason: Secrets Scanning is grouped in this domain by the Atlas taxonomy. NIST CSF provides background on
+      categorizing cybersecurity outcomes.
+    status: inferred
+    sources:
+      - atlas-taxonomy
+  - from: iac-security
+    to: application-security
+    type: belongs-to
+    reason: Infrastructure as Code Security is grouped in this domain by the Atlas taxonomy. NIST CSF provides
+      background on categorizing cybersecurity outcomes.
+    status: inferred
+    sources:
+      - atlas-taxonomy
+  - from: api-security
+    to: application-security
+    type: belongs-to
+    reason: API Security is grouped in this domain by the Atlas taxonomy. NIST CSF provides background on
+      categorizing cybersecurity outcomes.
+    status: inferred
+    sources:
+      - atlas-taxonomy
+  - from: software-supply-chain
+    to: application-security
+    type: belongs-to
+    reason: Software Supply Chain Security is grouped in this domain by the Atlas taxonomy. NIST CSF provides
+      background on categorizing cybersecurity outcomes.
+    status: inferred
+    sources:
+      - atlas-taxonomy
+  - from: cnapp
+    to: cloud-security
+    type: belongs-to
+    reason: Cloud-Native Application Protection Platform is grouped in this domain by the Atlas taxonomy. NIST
+      CSF provides background on categorizing cybersecurity outcomes.
+    status: inferred
+    sources:
+      - atlas-taxonomy
+  - from: cspm
+    to: cloud-security
+    type: belongs-to
+    reason: Cloud Security Posture Management is grouped in this domain by the Atlas taxonomy. NIST CSF provides
+      background on categorizing cybersecurity outcomes.
+    status: inferred
+    sources:
+      - atlas-taxonomy
+  - from: cwp
+    to: cloud-security
+    type: belongs-to
+    reason: Cloud Workload Protection is grouped in this domain by the Atlas taxonomy. NIST CSF provides
+      background on categorizing cybersecurity outcomes.
+    status: inferred
+    sources:
+      - atlas-taxonomy
+  - from: cdr
+    to: cloud-security
+    type: belongs-to
+    reason: Cloud Detection and Response is grouped in this domain by the Atlas taxonomy. NIST CSF provides
+      background on categorizing cybersecurity outcomes.
+    status: inferred
+    sources:
+      - atlas-taxonomy
+  - from: siem
+    to: security-operations
+    type: belongs-to
+    reason: Security Information and Event Management is grouped in this domain by the Atlas taxonomy. NIST CSF
+      provides background on categorizing cybersecurity outcomes.
+    status: inferred
+    sources:
+      - atlas-taxonomy
+  - from: soar
+    to: security-operations
+    type: belongs-to
+    reason: Security Orchestration, Automation and Response is grouped in this domain by the Atlas taxonomy.
+      NIST CSF provides background on categorizing cybersecurity outcomes.
+    status: inferred
+    sources:
+      - atlas-taxonomy
+  - from: xdr
+    to: security-operations
+    type: belongs-to
+    reason: Extended Detection and Response is grouped in this domain by the Atlas taxonomy. NIST CSF provides
+      background on categorizing cybersecurity outcomes.
+    status: inferred
+    sources:
+      - atlas-taxonomy
+  - from: asm
+    to: security-operations
+    type: belongs-to
+    reason: Attack Surface Management is grouped in this domain by the Atlas taxonomy. NIST CSF provides
+      background on categorizing cybersecurity outcomes.
+    status: inferred
+    sources:
+      - atlas-taxonomy
+  - from: vulnerability-management
+    to: security-operations
+    type: belongs-to
+    reason: Vulnerability Management is grouped in this domain by the Atlas taxonomy. NIST CSF provides
+      background on categorizing cybersecurity outcomes.
+    status: inferred
+    sources:
+      - atlas-taxonomy
+  - from: ciam
+    to: identity-security
+    type: belongs-to
+    reason: Customer Identity and Access Management is grouped in this domain by the Atlas taxonomy. NIST CSF
+      provides background on categorizing cybersecurity outcomes.
+    status: inferred
+    sources:
+      - atlas-taxonomy
+  - from: pam
+    to: identity-security
+    type: belongs-to
+    reason: Privileged Access Management is grouped in this domain by the Atlas taxonomy. NIST CSF provides
+      background on categorizing cybersecurity outcomes.
+    status: inferred
+    sources:
+      - atlas-taxonomy
+  - from: workforce-identity
+    to: identity-security
+    type: belongs-to
+    reason: Workforce Identity is grouped in this domain by the Atlas taxonomy. NIST CSF provides background on
+      categorizing cybersecurity outcomes.
+    status: inferred
+    sources:
+      - atlas-taxonomy
+  - from: sase
+    to: network-security
+    type: belongs-to
+    reason: Secure Access Service Edge is grouped in this domain by the Atlas taxonomy. NIST CSF provides
+      background on categorizing cybersecurity outcomes.
+    status: inferred
+    sources:
+      - atlas-taxonomy
+  - from: ngfw
+    to: network-security
+    type: belongs-to
+    reason: Next-Generation Firewall is grouped in this domain by the Atlas taxonomy. NIST CSF provides
+      background on categorizing cybersecurity outcomes.
+    status: inferred
+    sources:
+      - atlas-taxonomy
+  - from: edr
+    to: endpoint-security
+    type: belongs-to
+    reason: Endpoint Detection and Response is grouped in this domain by the Atlas taxonomy. NIST CSF provides
+      background on categorizing cybersecurity outcomes.
+    status: inferred
+    sources:
+      - atlas-taxonomy
+  - from: dspm
+    to: data-security
+    type: belongs-to
+    reason: Data Security Posture Management is grouped in this domain by the Atlas taxonomy. NIST CSF provides
+      background on categorizing cybersecurity outcomes.
+    status: inferred
+    sources:
+      - atlas-taxonomy
+  - from: ai-runtime
+    to: ai-security
+    type: belongs-to
+    reason: AI Runtime Security is grouped in this domain by the Atlas taxonomy. NIST CSF provides background on
+      categorizing cybersecurity outcomes.
+    status: inferred
+    sources:
+      - atlas-taxonomy
+  - from: backup
+    to: resilience-and-recovery
+    type: belongs-to
+    reason: Cyber Recovery is grouped in this domain by the Atlas taxonomy. NIST CSF provides background on
+      categorizing cybersecurity outcomes.
+    status: inferred
+    sources:
+      - atlas-taxonomy
+  - from: cortex-cloud
+    to: palo-alto-networks
+    type: developed-by
+    reason: Palo Alto Networks publishes the official Cortex Cloud product material.
+    status: documented
+    sources:
+      - cortex-cloud-official
+  - from: cortex-cloud
+    to: aspm
+    type: provides
+    reason: The Cortex Cloud announcement explicitly lists consolidated ASPM among its code-to-cloud capabilities.
+    status: documented
+    sources:
+      - cortex-cloud-official
+      - palo-alto-2026-10k
+  - from: cortex-cloud
+    to: cnapp
+    type: provides
+    reason: The Cortex Cloud announcement positions the product as a CNAPP, and the 2026 annual report confirms it.
+    status: documented
+    sources:
+      - cortex-cloud-official
+      - palo-alto-2026-10k
+  - from: cortex-cloud
+    to: cspm
+    type: provides
+    reason: The Cortex Cloud announcement lists cloud security posture management among the consolidated
+      capabilities.
+    status: documented
+    sources:
+      - cortex-cloud-official
+      - palo-alto-2026-10k
+  - from: cortex-cloud
+    to: cwp
+    type: provides
+    reason: The Cortex Cloud announcement lists cloud workload protection among the consolidated capabilities.
+    status: documented
+    sources:
+      - cortex-cloud-official
+      - palo-alto-2026-10k
+  - from: cortex-cloud
+    to: cdr
+    type: provides
+    reason: Palo Alto Networks describes cloud detection and response as a major component of Cortex Cloud.
+    status: documented
+    sources:
+      - cortex-cloud-official
+      - palo-alto-2026-10k
+  - from: cortex-xsiam
+    to: palo-alto-networks
+    type: developed-by
+    reason: Palo Alto Networks publishes the official Cortex XSIAM product material.
+    status: documented
+    sources:
+      - cortex-xsiam-official
+  - from: cortex-xsiam
+    to: siem
+    type: provides
+    reason: Cortex XSIAM is mapped to SIEM based on the capabilities described in its official product material.
+    status: inferred
+    sources:
+      - cortex-xsiam-official
+  - from: cortex-xsiam
+    to: soar
+    type: provides
+    reason: Cortex XSIAM is mapped to SOAR based on the capabilities described in its official product material.
+    status: inferred
+    sources:
+      - cortex-xsiam-official
+  - from: cortex-xsiam
+    to: xdr
+    type: provides
+    reason: Cortex XSIAM is mapped to XDR based on the capabilities described in its official product material.
+    status: inferred
+    sources:
+      - cortex-xsiam-official
+  - from: cortex-xsoar
+    to: palo-alto-networks
+    type: developed-by
+    reason: Palo Alto Networks publishes the official Cortex XSOAR product material.
+    status: documented
+    sources:
+      - cortex-xsoar-official
+  - from: cortex-xsoar
+    to: soar
+    type: provides
+    reason: Cortex XSOAR is mapped to SOAR based on the capabilities described in its official product material.
+    status: inferred
+    sources:
+      - cortex-xsoar-official
+  - from: cortex-xdr
+    to: palo-alto-networks
+    type: developed-by
+    reason: Palo Alto Networks publishes the official Cortex XDR product material.
+    status: documented
+    sources:
+      - cortex-xdr-official
+  - from: cortex-xdr
+    to: xdr
+    type: provides
+    reason: Cortex XDR is mapped to XDR based on the capabilities described in its official product material.
+    status: inferred
+    sources:
+      - cortex-xdr-official
+  - from: cortex-xdr
+    to: edr
+    type: provides
+    reason: Cortex XDR is mapped to EDR based on the capabilities described in its official product material.
+    status: inferred
+    sources:
+      - cortex-xdr-official
+  - from: cortex-xpanse
+    to: palo-alto-networks
+    type: developed-by
+    reason: Palo Alto Networks publishes the official Cortex Xpanse product material.
+    status: documented
+    sources:
+      - cortex-xpanse-official
+  - from: cortex-xpanse
+    to: asm
+    type: provides
+    reason: Cortex Xpanse is mapped to ASM based on the capabilities described in its official product material.
+    status: inferred
+    sources:
+      - cortex-xpanse-official
+  - from: prisma-sase
+    to: palo-alto-networks
+    type: developed-by
+    reason: Palo Alto Networks publishes the official Prisma SASE product material.
+    status: documented
+    sources:
+      - prisma-sase-official
+  - from: prisma-sase
+    to: sase
+    type: provides
+    reason: Prisma SASE is mapped to SASE based on the capabilities described in its official product material.
+    status: inferred
+    sources:
+      - prisma-sase-official
+  - from: prisma-airs
+    to: palo-alto-networks
+    type: developed-by
+    reason: Palo Alto Networks publishes the official Prisma AIRS product material.
+    status: documented
+    sources:
+      - prisma-airs-official
+  - from: prisma-airs
+    to: ai-runtime
+    type: provides
+    reason: Palo Alto Networks lists AI Runtime Security as a component of Prisma AIRS.
+    status: documented
+    sources:
+      - prisma-airs-official
+  - from: cycode-aspm
+    to: cycode
+    type: developed-by
+    reason: Cycode publishes the official Cycode ASPM product material.
+    status: documented
+    sources:
+      - cycode-aspm-official
+  - from: cycode-aspm
+    to: aspm
+    type: provides
+    reason: Cycode aggregates findings from native and third-party scanners and adds code-to-runtime context.
+    status: documented
+    sources:
+      - cycode-aspm-official
+  - from: armorcode-aspm
+    to: armorcode
+    type: developed-by
+    reason: ArmorCode publishes the official ArmorCode ASPM product material.
+    status: documented
+    sources:
+      - armorcode-aspm-official
+  - from: armorcode-aspm
+    to: aspm
+    type: provides
+    reason: ArmorCode unifies and prioritizes application security findings across scanners and workflows.
+    status: documented
+    sources:
+      - armorcode-aspm-official
+  - from: apiiro-platform
+    to: apiiro
+    type: developed-by
+    reason: Apiiro publishes the official Apiiro Platform product material.
+    status: documented
+    sources:
+      - apiiro-platform-official
+  - from: apiiro-platform
+    to: aspm
+    type: provides
+    reason: Apiiro identifies ASPM as a foundational capability surfaced through Guardian Agent.
+    status: documented
+    sources:
+      - apiiro-platform-official
+  - from: legit-aspm
+    to: legit-security
+    type: developed-by
+    reason: Legit Security publishes the official Legit Security ASPM product material.
+    status: documented
+    sources:
+      - legit-aspm-official
+  - from: legit-aspm
+    to: aspm
+    type: provides
+    reason: Legit Security identifies application posture management as a platform capability.
+    status: documented
+    sources:
+      - legit-aspm-official
+  - from: legit-aspm
+    to: software-supply-chain
+    type: provides
+    reason: Legit Security ASPM is mapped to Supply Chain based on the capabilities described in its official
+      product material.
+    status: inferred
+    sources:
+      - legit-aspm-official
+  - from: snyk-code
+    to: snyk
+    type: developed-by
+    reason: Snyk publishes the official Snyk Code product material.
+    status: documented
+    sources:
+      - snyk-code-official
+  - from: snyk-code
+    to: sast
+    type: provides
+    reason: Snyk Code is mapped to SAST based on the capabilities described in its official product material.
+    status: inferred
+    sources:
+      - snyk-code-official
+  - from: snyk-open-source
+    to: snyk
+    type: developed-by
+    reason: Snyk publishes the official Snyk Open Source product material.
+    status: documented
+    sources:
+      - snyk-open-source-official
+  - from: snyk-open-source
+    to: sca
+    type: provides
+    reason: Snyk Open Source is mapped to SCA based on the capabilities described in its official product material.
+    status: inferred
+    sources:
+      - snyk-open-source-official
+  - from: snyk-iac
+    to: snyk
+    type: developed-by
+    reason: Snyk publishes the official Snyk Infrastructure as Code product material.
+    status: documented
+    sources:
+      - snyk-iac-official
+  - from: snyk-iac
+    to: iac-security
+    type: provides
+    reason: Snyk Infrastructure as Code is mapped to IaC Security based on the capabilities described in its
+      official product material.
+    status: inferred
+    sources:
+      - snyk-iac-official
+  - from: veracode-static
+    to: veracode
+    type: developed-by
+    reason: Veracode publishes the official Veracode Static Analysis product material.
+    status: documented
+    sources:
+      - veracode-static-official
+  - from: veracode-static
+    to: sast
+    type: provides
+    reason: Veracode Static Analysis is mapped to SAST based on the capabilities described in its official
+      product material.
+    status: inferred
+    sources:
+      - veracode-static-official
+  - from: veracode-dynamic
+    to: veracode
+    type: developed-by
+    reason: Veracode publishes the official Veracode Dynamic Analysis product material.
+    status: documented
+    sources:
+      - veracode-dynamic-official
+  - from: veracode-dynamic
+    to: dast
+    type: provides
+    reason: Veracode Dynamic Analysis is mapped to DAST based on the capabilities described in its official
+      product material.
+    status: inferred
+    sources:
+      - veracode-dynamic-official
+  - from: checkmarx-one
+    to: checkmarx
+    type: developed-by
+    reason: Checkmarx publishes the official Checkmarx One product material.
+    status: documented
+    sources:
+      - checkmarx-one-official
+  - from: checkmarx-one
+    to: sast
+    type: provides
+    reason: Checkmarx One is mapped to SAST based on the capabilities described in its official product material.
+    status: inferred
+    sources:
+      - checkmarx-one-official
+  - from: checkmarx-one
+    to: sca
+    type: provides
+    reason: Checkmarx One is mapped to SCA based on the capabilities described in its official product material.
+    status: inferred
+    sources:
+      - checkmarx-one-official
+  - from: burp-suite-dast
+    to: port-swigger
+    type: developed-by
+    reason: PortSwigger publishes the official Burp Suite DAST product material.
+    status: documented
+    sources:
+      - burp-suite-dast-official
+  - from: burp-suite-dast
+    to: dast
+    type: provides
+    reason: Burp Suite DAST is mapped to DAST based on the capabilities described in its official product material.
+    status: inferred
+    sources:
+      - burp-suite-dast-official
+  - from: gitguardian-secrets
+    to: gitguardian
+    type: developed-by
+    reason: GitGuardian publishes the official GitGuardian Secrets Detection product material.
+    status: documented
+    sources:
+      - gitguardian-secrets-official
+  - from: gitguardian-secrets
+    to: secrets-scanning
+    type: provides
+    reason: GitGuardian describes detecting secrets in internal sources in real time.
+    status: documented
+    sources:
+      - gitguardian-secrets-official
+  - from: github-code-security
+    to: github
+    type: developed-by
+    reason: GitHub publishes the official GitHub Code Security product material.
+    status: documented
+    sources:
+      - github-code-security-official
+  - from: github-code-security
+    to: sast
+    type: provides
+    reason: GitHub Code Security is mapped to SAST based on the capabilities described in its official product
+      material.
+    status: inferred
+    sources:
+      - github-code-security-official
+  - from: github-code-security
+    to: sca
+    type: provides
+    reason: GitHub Code Security is mapped to SCA based on the capabilities described in its official product
+      material.
+    status: inferred
+    sources:
+      - github-code-security-official
+  - from: github-secret-protection
+    to: github
+    type: developed-by
+    reason: GitHub publishes the official GitHub Secret Protection product material.
+    status: documented
+    sources:
+      - github-secret-protection-official
+  - from: github-secret-protection
+    to: secrets-scanning
+    type: provides
+    reason: GitHub Secret Protection is mapped to Secrets Scanning based on the capabilities described in its
+      official product material.
+    status: inferred
+    sources:
+      - github-secret-protection-official
+  - from: chainguard-images
+    to: chainguard
+    type: developed-by
+    reason: Chainguard publishes the official Chainguard Images product material.
+    status: documented
+    sources:
+      - chainguard-images-official
+  - from: chainguard-images
+    to: software-supply-chain
+    type: provides
+    reason: Chainguard Images is mapped to Supply Chain based on the capabilities described in its official
+      product material.
+    status: inferred
+    sources:
+      - chainguard-images-official
+  - from: salt-api-protection
+    to: salt-security
+    type: developed-by
+    reason: Salt Security publishes the official Salt API Protection Platform product material.
+    status: documented
+    sources:
+      - salt-api-protection-official
+  - from: salt-api-protection
+    to: api-security
+    type: provides
+    reason: Salt API Protection Platform is mapped to API Security based on the capabilities described in its
+      official product material.
+    status: inferred
+    sources:
+      - salt-api-protection-official
+  - from: wiz-cloud
+    to: wiz
+    type: developed-by
+    reason: Wiz publishes the official Wiz Cloud product material.
+    status: documented
+    sources:
+      - wiz-cloud-official
+  - from: wiz-cloud
+    to: cnapp
+    type: provides
+    reason: Wiz Cloud maps cloud risks and assets in the Wiz Security Graph.
+    status: documented
+    sources:
+      - wiz-cloud-official
+  - from: wiz-cloud
+    to: cspm
+    type: provides
+    reason: Wiz Cloud is mapped to CSPM based on the capabilities described in its official product material.
+    status: inferred
+    sources:
+      - wiz-cloud-official
+  - from: wiz-cloud
+    to: dspm
+    type: provides
+    reason: Wiz Cloud is mapped to DSPM based on the capabilities described in its official product material.
+    status: inferred
+    sources:
+      - wiz-cloud-official
+  - from: wiz-code
+    to: wiz
+    type: developed-by
+    reason: Wiz publishes the official Wiz Code product material.
+    status: documented
+    sources:
+      - wiz-code-official
+  - from: wiz-code
+    to: aspm
+    type: provides
+    reason: Wiz connects code findings with cloud and runtime context.
+    status: documented
+    sources:
+      - wiz-code-official
+  - from: defender-for-cloud
+    to: microsoft
+    type: developed-by
+    reason: Microsoft publishes the official Microsoft Defender for Cloud product material.
+    status: documented
+    sources:
+      - defender-for-cloud-official
+  - from: defender-for-cloud
+    to: cnapp
+    type: provides
+    reason: Microsoft documents Defender for Cloud as a cloud-native application protection platform.
+    status: documented
+    sources:
+      - defender-for-cloud-official
+  - from: defender-for-cloud
+    to: cspm
+    type: provides
+    reason: Microsoft Defender for Cloud is mapped to CSPM based on the capabilities described in its official
+      product material.
+    status: inferred
+    sources:
+      - defender-for-cloud-official
+  - from: defender-for-cloud
+    to: cwp
+    type: provides
+    reason: Microsoft Defender for Cloud is mapped to CWP based on the capabilities described in its official
+      product material.
+    status: inferred
+    sources:
+      - defender-for-cloud-official
+  - from: microsoft-sentinel
+    to: microsoft
+    type: developed-by
+    reason: Microsoft publishes the official Microsoft Sentinel product material.
+    status: documented
+    sources:
+      - microsoft-sentinel-official
+  - from: microsoft-sentinel
+    to: siem
+    type: provides
+    reason: Microsoft Sentinel is mapped to SIEM based on the capabilities described in its official product
+      material.
+    status: inferred
+    sources:
+      - microsoft-sentinel-official
+  - from: microsoft-sentinel
+    to: soar
+    type: provides
+    reason: Microsoft Sentinel is mapped to SOAR based on the capabilities described in its official product
+      material.
+    status: inferred
+    sources:
+      - microsoft-sentinel-official
+  - from: defender-for-endpoint
+    to: microsoft
+    type: developed-by
+    reason: Microsoft publishes the official Microsoft Defender for Endpoint product material.
+    status: documented
+    sources:
+      - defender-for-endpoint-official
+  - from: defender-for-endpoint
+    to: edr
+    type: provides
+    reason: Microsoft Defender for Endpoint is mapped to EDR based on the capabilities described in its official
+      product material.
+    status: inferred
+    sources:
+      - defender-for-endpoint-official
+  - from: defender-xdr
+    to: microsoft
+    type: developed-by
+    reason: Microsoft publishes the official Microsoft Defender XDR product material.
+    status: documented
+    sources:
+      - defender-xdr-official
+  - from: defender-xdr
+    to: xdr
+    type: provides
+    reason: Microsoft Defender XDR is mapped to XDR based on the capabilities described in its official product
+      material.
+    status: inferred
+    sources:
+      - defender-xdr-official
+  - from: entra-id
+    to: microsoft
+    type: developed-by
+    reason: Microsoft publishes the official Microsoft Entra ID product material.
+    status: documented
+    sources:
+      - entra-id-official
+  - from: entra-id
+    to: workforce-identity
+    type: provides
+    reason: Microsoft Entra ID is mapped to Workforce Identity based on the capabilities described in its
+      official product material.
+    status: inferred
+    sources:
+      - entra-id-official
+  - from: amazon-guardduty
+    to: aws
+    type: developed-by
+    reason: Amazon Web Services publishes the official Amazon GuardDuty product material.
+    status: documented
+    sources:
+      - amazon-guardduty-official
+  - from: amazon-guardduty
+    to: cdr
+    type: provides
+    reason: Amazon GuardDuty is mapped to CDR based on the capabilities described in its official product material.
+    status: inferred
+    sources:
+      - amazon-guardduty-official
+  - from: amazon-inspector
+    to: aws
+    type: developed-by
+    reason: Amazon Web Services publishes the official Amazon Inspector product material.
+    status: documented
+    sources:
+      - amazon-inspector-official
+  - from: amazon-inspector
+    to: vulnerability-management
+    type: provides
+    reason: Amazon Inspector is mapped to Vulnerability Management based on the capabilities described in its
+      official product material.
+    status: inferred
+    sources:
+      - amazon-inspector-official
+  - from: aws-backup
+    to: aws
+    type: developed-by
+    reason: Amazon Web Services publishes the official AWS Backup product material.
+    status: documented
+    sources:
+      - aws-backup-official
+  - from: aws-backup
+    to: backup
+    type: provides
+    reason: AWS Backup is mapped to Cyber Recovery based on the capabilities described in its official product
+      material.
+    status: inferred
+    sources:
+      - aws-backup-official
+  - from: security-command-center
+    to: google-cloud
+    type: developed-by
+    reason: Google Cloud publishes the official Security Command Center product material.
+    status: documented
+    sources:
+      - security-command-center-official
+  - from: security-command-center
+    to: cnapp
+    type: provides
+    reason: Security Command Center is mapped to CNAPP based on the capabilities described in its official
+      product material.
+    status: inferred
+    sources:
+      - security-command-center-official
+  - from: security-command-center
+    to: cspm
+    type: provides
+    reason: Security Command Center is mapped to CSPM based on the capabilities described in its official
+      product material.
+    status: inferred
+    sources:
+      - security-command-center-official
+  - from: google-security-operations
+    to: google-cloud
+    type: developed-by
+    reason: Google Cloud publishes the official Google Security Operations product material.
+    status: documented
+    sources:
+      - google-security-operations-official
+  - from: google-security-operations
+    to: siem
+    type: provides
+    reason: Google Security Operations is mapped to SIEM based on the capabilities described in its official
+      product material.
+    status: inferred
+    sources:
+      - google-security-operations-official
+  - from: google-security-operations
+    to: soar
+    type: provides
+    reason: Google Security Operations is mapped to SOAR based on the capabilities described in its official
+      product material.
+    status: inferred
+    sources:
+      - google-security-operations-official
+  - from: splunk-es
+    to: splunk
+    type: developed-by
+    reason: Splunk publishes the official Splunk Enterprise Security product material.
+    status: documented
+    sources:
+      - splunk-es-official
+  - from: splunk-es
+    to: siem
+    type: provides
+    reason: Splunk documents SIEM as a core Enterprise Security capability.
+    status: documented
+    sources:
+      - splunk-es-official
+  - from: splunk-soar
+    to: splunk
+    type: developed-by
+    reason: Splunk publishes the official Splunk SOAR product material.
+    status: documented
+    sources:
+      - splunk-soar-official
+  - from: splunk-soar
+    to: soar
+    type: provides
+    reason: Splunk SOAR is mapped to SOAR based on the capabilities described in its official product material.
+    status: inferred
+    sources:
+      - splunk-soar-official
+  - from: elastic-security
+    to: elastic
+    type: developed-by
+    reason: Elastic publishes the official Elastic Security product material.
+    status: documented
+    sources:
+      - elastic-security-official
+  - from: elastic-security
+    to: siem
+    type: provides
+    reason: Elastic Security is mapped to SIEM based on the capabilities described in its official product
+      material.
+    status: inferred
+    sources:
+      - elastic-security-official
+  - from: elastic-security
+    to: xdr
+    type: provides
+    reason: Elastic Security is mapped to XDR based on the capabilities described in its official product material.
+    status: inferred
+    sources:
+      - elastic-security-official
+  - from: falcon-insight
+    to: crowdstrike
+    type: developed-by
+    reason: CrowdStrike publishes the official Falcon Insight XDR product material.
+    status: documented
+    sources:
+      - falcon-insight-official
+  - from: falcon-insight
+    to: edr
+    type: provides
+    reason: Falcon Insight XDR is mapped to EDR based on the capabilities described in its official product
+      material.
+    status: inferred
+    sources:
+      - falcon-insight-official
+  - from: falcon-insight
+    to: xdr
+    type: provides
+    reason: Falcon Insight XDR is mapped to XDR based on the capabilities described in its official product
+      material.
+    status: inferred
+    sources:
+      - falcon-insight-official
+  - from: falcon-next-gen-siem
+    to: crowdstrike
+    type: developed-by
+    reason: CrowdStrike publishes the official Falcon Next-Gen SIEM product material.
+    status: documented
+    sources:
+      - falcon-next-gen-siem-official
+  - from: falcon-next-gen-siem
+    to: siem
+    type: provides
+    reason: Falcon Next-Gen SIEM is mapped to SIEM based on the capabilities described in its official product
+      material.
+    status: inferred
+    sources:
+      - falcon-next-gen-siem-official
+  - from: singularity-endpoint
+    to: sentinelone
+    type: developed-by
+    reason: SentinelOne publishes the official Singularity Endpoint product material.
+    status: documented
+    sources:
+      - singularity-endpoint-official
+  - from: singularity-endpoint
+    to: edr
+    type: provides
+    reason: SentinelOne describes endpoint detection and response for SaaS, on-premises, hybrid, and air-gapped
+      environments.
+    status: documented
+    sources:
+      - singularity-endpoint-official
+  - from: tenable-vm
+    to: tenable
+    type: developed-by
+    reason: Tenable publishes the official Tenable Vulnerability Management product material.
+    status: documented
+    sources:
+      - tenable-vm-official
+  - from: tenable-vm
+    to: vulnerability-management
+    type: provides
+    reason: Tenable Vulnerability Management is mapped to Vulnerability Management based on the capabilities
+      described in its official product material.
+    status: inferred
+    sources:
+      - tenable-vm-official
+  - from: censys-asm
+    to: censys
+    type: developed-by
+    reason: Censys publishes the official Censys Attack Surface Management product material.
+    status: documented
+    sources:
+      - censys-asm-official
+  - from: censys-asm
+    to: asm
+    type: provides
+    reason: Censys Attack Surface Management is mapped to ASM based on the capabilities described in its
+      official product material.
+    status: inferred
+    sources:
+      - censys-asm-official
+  - from: okta-workforce-identity
+    to: okta
+    type: developed-by
+    reason: Okta publishes the official Okta Workforce Identity product material.
+    status: documented
+    sources:
+      - okta-workforce-identity-official
+  - from: okta-workforce-identity
+    to: workforce-identity
+    type: provides
+    reason: Okta Workforce Identity is mapped to Workforce Identity based on the capabilities described in its
+      official product material.
+    status: inferred
+    sources:
+      - okta-workforce-identity-official
+  - from: auth0-platform
+    to: auth0
+    type: developed-by
+    reason: Auth0 publishes the official Auth0 Platform product material.
+    status: documented
+    sources:
+      - auth0-platform-official
+  - from: auth0-platform
+    to: ciam
+    type: provides
+    reason: Auth0 Platform is mapped to CIAM based on the capabilities described in its official product material.
+    status: inferred
+    sources:
+      - auth0-platform-official
+  - from: delinea-secret-server
+    to: delinea
+    type: developed-by
+    reason: Delinea publishes the official Delinea Secret Server product material.
+    status: documented
+    sources:
+      - delinea-secret-server-official
+  - from: delinea-secret-server
+    to: pam
+    type: provides
+    reason: Delinea Secret Server is mapped to PAM based on the capabilities described in its official product
+      material.
+    status: inferred
+    sources:
+      - delinea-secret-server-official
+  - from: zscaler-zero-trust-exchange
+    to: zscaler
+    type: developed-by
+    reason: Zscaler publishes the official Zscaler Zero Trust Exchange product material.
+    status: documented
+    sources:
+      - zscaler-zero-trust-exchange-official
+  - from: zscaler-zero-trust-exchange
+    to: sase
+    type: provides
+    reason: Zscaler Zero Trust Exchange is mapped to SASE based on the capabilities described in its official
+      product material.
+    status: inferred
+    sources:
+      - zscaler-zero-trust-exchange-official
+  - from: fortigate
+    to: fortinet
+    type: developed-by
+    reason: Fortinet publishes the official FortiGate NGFW product material.
+    status: documented
+    sources:
+      - fortigate-official
+  - from: fortigate
+    to: ngfw
+    type: provides
+    reason: FortiGate NGFW is mapped to NGFW based on the capabilities described in its official product material.
+    status: inferred
+    sources:
+      - fortigate-official
+  - from: fortisase
+    to: fortinet
+    type: developed-by
+    reason: Fortinet publishes the official FortiSASE product material.
+    status: documented
+    sources:
+      - fortisase-official
+  - from: fortisase
+    to: sase
+    type: provides
+    reason: FortiSASE is mapped to SASE based on the capabilities described in its official product material.
+    status: inferred
+    sources:
+      - fortisase-official
+  - from: cisco-secure-firewall
+    to: cisco
+    type: developed-by
+    reason: Cisco publishes the official Cisco Secure Firewall product material.
+    status: documented
+    sources:
+      - cisco-secure-firewall-official
+  - from: cisco-secure-firewall
+    to: ngfw
+    type: provides
+    reason: Cisco Secure Firewall is mapped to NGFW based on the capabilities described in its official product
+      material.
+    status: inferred
+    sources:
+      - cisco-secure-firewall-official
+  - from: varonis-dspm
+    to: varonis
+    type: developed-by
+    reason: Varonis publishes the official Varonis DSPM product material.
+    status: documented
+    sources:
+      - varonis-dspm-official
+  - from: varonis-dspm
+    to: dspm
+    type: provides
+    reason: Varonis describes discovering sensitive data and assessing data posture across environments.
+    status: documented
+    sources:
+      - varonis-dspm-official
+  - from: cloudflare-api-shield
+    to: cloudflare
+    type: developed-by
+    reason: Cloudflare publishes the official Cloudflare API Shield product material.
+    status: documented
+    sources:
+      - cloudflare-api-shield-official
+  - from: cloudflare-api-shield
+    to: api-security
+    type: provides
+    reason: Cloudflare API Shield is mapped to API Security based on the capabilities described in its official
+      product material.
+    status: inferred
+    sources:
+      - cloudflare-api-shield-official
+  - from: firewall-for-ai
+    to: cloudflare
+    type: developed-by
+    reason: Cloudflare documents the feature as part of its Web Application Firewall.
+    status: documented
+    sources:
+      - firewall-for-ai-official
+  - from: firewall-for-ai
+    to: ai-runtime
+    type: provides
+    reason: Cloudflare documents security detections on live requests to AI applications as a feature of its WAF.
+    status: documented
+    sources:
+      - firewall-for-ai-official
+  - from: rubrik-security-cloud
+    to: rubrik
+    type: developed-by
+    reason: Rubrik publishes the official Rubrik Security Cloud product material.
+    status: documented
+    sources:
+      - rubrik-security-cloud-official
+  - from: rubrik-security-cloud
+    to: backup
+    type: provides
+    reason: Rubrik documents data protection and recovery in Rubrik Security Cloud.
+    status: documented
+    sources:
+      - rubrik-security-cloud-official
+  - from: veeam-backup-replication
+    to: veeam
+    type: developed-by
+    reason: Veeam publishes the official Veeam Backup & Replication product material.
+    status: documented
+    sources:
+      - veeam-backup-replication-official
+  - from: veeam-backup-replication
+    to: backup
+    type: provides
+    reason: Veeam Backup & Replication is mapped to Cyber Recovery based on the capabilities described in its
+      official product material.
+    status: inferred
+    sources:
+      - veeam-backup-replication-official
+  - from: wiz
+    to: google-cloud
+    type: acquired-by
+    reason: Google announced that it completed the acquisition and would retain the Wiz brand.
+    status: documented
+    sources:
+      - wiz-ownership
+    active:
+      from: 2026-03-11
+  - from: splunk
+    to: cisco
+    type: acquired-by
+    reason: Cisco announced the close of its acquisition of Splunk.
+    status: documented
+    sources:
+      - splunk-ownership
+    active:
+      from: 2024-03-18
+  - from: auth0
+    to: okta
+    type: acquired-by
+    reason: Okta announced the close of its acquisition of Auth0.
+    status: documented
+    sources:
+      - auth0-ownership
+    active:
+      from: 2021-05-03
+  - from: github
+    to: microsoft
+    type: acquired-by
+    reason: Microsoft announced the close of its acquisition of GitHub.
+    status: documented
+    sources:
+      - github-ownership
+    active:
+      from: 2018-10-26
+  - from: cortex-cloud
+    to: cortex-xdr
+    type: integrates-with
+    reason: Palo Alto Networks describes Cortex Cloud as natively integrating the unified Cortex XDR agent.
+    status: documented
+    sources:
+      - cortex-cloud-official

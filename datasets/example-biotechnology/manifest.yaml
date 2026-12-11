@@ -1,0 +1,26 @@
+version: 1
+id: example-biotechnology
+name: Biotechnology example
+overviewTitle: A biotechnology atlas
+overview: Explore a fictional dataset of research fields, therapeutic areas, organizations and candidates.
+example: true
+roots: [immunology, neuroscience, precision-medicine]
+display:
+  field: { label: Research field, plural: Research fields, glyph: galaxy, color: '#66dbb0' }
+  therapy: { label: Therapeutic area, plural: Therapeutic areas, glyph: star, color: '#cde69a' }
+  lab: { label: Organization, plural: Organizations, glyph: planet, color: '#74bfe4' }
+  candidate: { label: Candidate, plural: Candidates, glyph: moon, color: '#c7b4f2' }
+edgeTypes:
+  studies: Studies
+  targets: Targets
+  created-by: Created by
+placements:
+  - { parent: field, child: therapy, edge: studies, direction: outgoing }
+  - parent: therapy
+    child: lab
+    edge: targets
+    direction: incoming
+    via: { edge: created-by, direction: outgoing }
+  - { parent: lab, child: candidate, edge: created-by, direction: incoming }
+overlap: { entity: candidate, capability: therapy, edge: targets }
+sizing: { type: lab, label: Therapeutic area coverage, edge: created-by, via: targets }

@@ -1,0 +1,405 @@
+nodes:
+  - id: cortex-cloud
+    type: product
+    name: Cortex Cloud
+    sources:
+      - cortex-cloud-official
+    attributes:
+      website: https://www.paloaltonetworks.com/blog/2025/02/announcing-innovations-cortex-cloud/
+    summary: Palo Alto Networks’ cloud security platform combines cloud-native application protection with cloud
+      detection and response.
+  - id: cortex-xsiam
+    type: product
+    name: Cortex XSIAM
+    sources:
+      - cortex-xsiam-official
+    attributes:
+      website: https://www.paloaltonetworks.com/cortex/cortex-xsiam
+  - id: cortex-xsoar
+    type: product
+    name: Cortex XSOAR
+    sources:
+      - cortex-xsoar-official
+    attributes:
+      website: https://www.paloaltonetworks.com/cortex/cortex-xsoar
+  - id: cortex-xdr
+    type: product
+    name: Cortex XDR
+    sources:
+      - cortex-xdr-official
+    attributes:
+      website: https://www.paloaltonetworks.com/cortex/cortex-xdr
+  - id: cortex-xpanse
+    type: product
+    name: Cortex Xpanse
+    sources:
+      - cortex-xpanse-official
+    attributes:
+      website: https://www.paloaltonetworks.com/cortex/cortex-xpanse
+  - id: prisma-sase
+    type: product
+    name: Prisma SASE
+    sources:
+      - prisma-sase-official
+    attributes:
+      website: https://www.paloaltonetworks.com/sase
+  - id: prisma-airs
+    type: product
+    name: Prisma AIRS
+    sources:
+      - prisma-airs-official
+    attributes:
+      website: https://www.paloaltonetworks.com/ai-security/prisma-airs
+    summary: Palo Alto Networks lists AI Runtime Security as a component of Prisma AIRS.
+  - id: cycode-aspm
+    type: product
+    name: Cycode ASPM
+    sources:
+      - cycode-aspm-official
+    attributes:
+      website: https://cycode.com/aspm-application-security-posture-management/
+    summary: Cycode aggregates findings from native and third-party scanners and adds code-to-runtime context.
+  - id: armorcode-aspm
+    type: product
+    name: ArmorCode ASPM
+    sources:
+      - armorcode-aspm-official
+    attributes:
+      website: https://www.armorcode.com/application-security-posture-management
+    summary: ArmorCode unifies and prioritizes application security findings across scanners and workflows.
+  - id: apiiro-platform
+    type: product
+    name: Apiiro Platform
+    sources:
+      - apiiro-platform-official
+    attributes:
+      website: https://apiiro.com/product/aspm/
+    summary: Apiiro identifies ASPM as a foundational capability surfaced through Guardian Agent.
+  - id: legit-aspm
+    type: product
+    name: Legit Security ASPM
+    sources:
+      - legit-aspm-official
+    attributes:
+      website: https://www.legitsecurity.com/
+    summary: Legit Security identifies application posture management as a platform capability.
+  - id: snyk-code
+    type: product
+    name: Snyk Code
+    sources:
+      - snyk-code-official
+    attributes:
+      website: https://snyk.io/product/snyk-code/
+  - id: snyk-open-source
+    type: product
+    name: Snyk Open Source
+    sources:
+      - snyk-open-source-official
+    attributes:
+      website: https://snyk.io/product/open-source-security-management/
+  - id: snyk-iac
+    type: product
+    name: Snyk Infrastructure as Code
+    sources:
+      - snyk-iac-official
+    attributes:
+      website: https://snyk.io/product/infrastructure-as-code-security/
+  - id: veracode-static
+    type: product
+    name: Veracode Static Analysis
+    sources:
+      - veracode-static-official
+    attributes:
+      website: https://www.veracode.com/blog/static-analysis-for-risk-management/
+  - id: veracode-dynamic
+    type: product
+    name: Veracode Dynamic Analysis
+    sources:
+      - veracode-dynamic-official
+    attributes:
+      website: https://www.veracode.com/products/dynamic-analysis-dast/
+  - id: checkmarx-one
+    type: product
+    name: Checkmarx One
+    sources:
+      - checkmarx-one-official
+    attributes:
+      website: https://checkmarx.com/checkmarx-one/
+  - id: burp-suite-dast
+    type: product
+    name: Burp Suite DAST
+    sources:
+      - burp-suite-dast-official
+    attributes:
+      website: https://portswigger.net/burp/dast
+  - id: gitguardian-secrets
+    type: product
+    name: GitGuardian Secrets Detection
+    sources:
+      - gitguardian-secrets-official
+    attributes:
+      website: https://docs.gitguardian.com/internal-monitoring/core-concepts/how-internal-monitoring-works
+    summary: GitGuardian describes detecting secrets in internal sources in real time.
+  - id: github-code-security
+    type: product
+    name: GitHub Code Security
+    sources:
+      - github-code-security-official
+    attributes:
+      website: https://docs.github.com/en/code-security/getting-started/github-security-features
+  - id: github-secret-protection
+    type: product
+    name: GitHub Secret Protection
+    sources:
+      - github-secret-protection-official
+    attributes:
+      website: https://docs.github.com/en/code-security/getting-started/github-security-features
+  - id: chainguard-images
+    type: product
+    name: Chainguard Images
+    sources:
+      - chainguard-images-official
+    attributes:
+      website: https://www.chainguard.dev/products/containers
+  - id: salt-api-protection
+    type: product
+    name: Salt API Protection Platform
+    sources:
+      - salt-api-protection-official
+    attributes:
+      website: https://salt.security/
+  - id: wiz-cloud
+    type: product
+    name: Wiz Cloud
+    sources:
+      - wiz-cloud-official
+    attributes:
+      website: https://www.wiz.io/platform/wiz-cloud
+    summary: Wiz Cloud maps cloud risks and assets in the Wiz Security Graph.
+  - id: wiz-code
+    type: product
+    name: Wiz Code
+    sources:
+      - wiz-code-official
+    attributes:
+      website: https://www.wiz.io/solutions/aspm
+    summary: Wiz connects code findings with cloud and runtime context.
+  - id: defender-for-cloud
+    type: product
+    name: Microsoft Defender for Cloud
+    sources:
+      - defender-for-cloud-official
+    attributes:
+      website: https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction
+    summary: Microsoft documents Defender for Cloud as a cloud-native application protection platform.
+  - id: microsoft-sentinel
+    type: product
+    name: Microsoft Sentinel
+    sources:
+      - microsoft-sentinel-official
+    attributes:
+      website: https://learn.microsoft.com/en-us/azure/sentinel/overview
+  - id: defender-for-endpoint
+    type: product
+    name: Microsoft Defender for Endpoint
+    sources:
+      - defender-for-endpoint-official
+    attributes:
+      website: https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint
+  - id: defender-xdr
+    type: product
+    name: Microsoft Defender XDR
+    sources:
+      - defender-xdr-official
+    attributes:
+      website: https://learn.microsoft.com/en-us/defender-xdr/microsoft-365-defender
+  - id: entra-id
+    type: product
+    name: Microsoft Entra ID
+    sources:
+      - entra-id-official
+    attributes:
+      website: https://learn.microsoft.com/en-us/entra/fundamentals/whatis
+  - id: amazon-guardduty
+    type: product
+    name: Amazon GuardDuty
+    sources:
+      - amazon-guardduty-official
+    attributes:
+      website: https://aws.amazon.com/guardduty/
+  - id: amazon-inspector
+    type: product
+    name: Amazon Inspector
+    sources:
+      - amazon-inspector-official
+    attributes:
+      website: https://aws.amazon.com/inspector/
+  - id: aws-backup
+    type: product
+    name: AWS Backup
+    sources:
+      - aws-backup-official
+    attributes:
+      website: https://aws.amazon.com/backup/
+  - id: security-command-center
+    type: product
+    name: Security Command Center
+    sources:
+      - security-command-center-official
+    attributes:
+      website: https://cloud.google.com/security/products/security-command-center
+  - id: google-security-operations
+    type: product
+    name: Google Security Operations
+    sources:
+      - google-security-operations-official
+    attributes:
+      website: https://cloud.google.com/security/products/security-operations
+  - id: splunk-es
+    type: product
+    name: Splunk Enterprise Security
+    sources:
+      - splunk-es-official
+    attributes:
+      website: https://help.splunk.com/en/splunk-enterprise-security-8/user-guide/8.4/introduction/about-splunk-enterprise-security
+    summary: Splunk documents SIEM as a core Enterprise Security capability.
+  - id: splunk-soar
+    type: product
+    name: Splunk SOAR
+    sources:
+      - splunk-soar-official
+    attributes:
+      website: https://www.splunk.com/en_us/products/splunk-security-orchestration-and-automation.html
+  - id: elastic-security
+    type: product
+    name: Elastic Security
+    sources:
+      - elastic-security-official
+    attributes:
+      website: https://www.elastic.co/security
+  - id: falcon-insight
+    type: product
+    name: Falcon Insight XDR
+    sources:
+      - falcon-insight-official
+    attributes:
+      website: https://www.crowdstrike.com/en-us/platform/endpoint-security/falcon-insight-xdr/
+  - id: falcon-next-gen-siem
+    type: product
+    name: Falcon Next-Gen SIEM
+    sources:
+      - falcon-next-gen-siem-official
+    attributes:
+      website: https://www.crowdstrike.com/en-us/platform/next-gen-siem/
+  - id: singularity-endpoint
+    type: product
+    name: Singularity Endpoint
+    sources:
+      - singularity-endpoint-official
+    attributes:
+      website: https://www.sentinelone.com/resources/datasheets/singularity-endpoint/
+    summary: SentinelOne describes endpoint detection and response for SaaS, on-premises, hybrid, and air-gapped
+      environments.
+  - id: tenable-vm
+    type: product
+    name: Tenable Vulnerability Management
+    sources:
+      - tenable-vm-official
+    attributes:
+      website: https://www.tenable.com/products/vulnerability-management
+  - id: censys-asm
+    type: product
+    name: Censys Attack Surface Management
+    sources:
+      - censys-asm-official
+    attributes:
+      website: https://censys.com/product/attack-surface-management/
+  - id: okta-workforce-identity
+    type: product
+    name: Okta Workforce Identity
+    sources:
+      - okta-workforce-identity-official
+    attributes:
+      website: https://help.okta.com/oie/en-us/content/topics/identity-engine/oie-get-started.htm
+  - id: auth0-platform
+    type: product
+    name: Auth0 Platform
+    sources:
+      - auth0-platform-official
+    attributes:
+      website: https://auth0.com/
+  - id: delinea-secret-server
+    type: product
+    name: Delinea Secret Server
+    sources:
+      - delinea-secret-server-official
+    attributes:
+      website: https://delinea.com/products/secret-server
+  - id: zscaler-zero-trust-exchange
+    type: product
+    name: Zscaler Zero Trust Exchange
+    sources:
+      - zscaler-zero-trust-exchange-official
+    attributes:
+      website: https://www.zscaler.com/products-and-solutions/zero-trust-exchange-zte
+  - id: fortigate
+    type: product
+    name: FortiGate NGFW
+    sources:
+      - fortigate-official
+    attributes:
+      website: https://www.fortinet.com/products/next-generation-firewall
+  - id: fortisase
+    type: product
+    name: FortiSASE
+    sources:
+      - fortisase-official
+    attributes:
+      website: https://www.fortinet.com/products/sase
+  - id: cisco-secure-firewall
+    type: product
+    name: Cisco Secure Firewall
+    sources:
+      - cisco-secure-firewall-official
+    attributes:
+      website: https://www.cisco.com/c/en/us/products/collateral/security/firewalls/secure-firewall-3100-series-ds.html
+  - id: varonis-dspm
+    type: product
+    name: Varonis DSPM
+    sources:
+      - varonis-dspm-official
+    attributes:
+      website: https://www.varonis.com/platform/dspm
+    summary: Varonis describes discovering sensitive data and assessing data posture across environments.
+  - id: cloudflare-api-shield
+    type: product
+    name: Cloudflare API Shield
+    sources:
+      - cloudflare-api-shield-official
+    attributes:
+      website: https://developers.cloudflare.com/api-shield/
+  - id: firewall-for-ai
+    type: product
+    name: Cloudflare AI Security for Apps
+    sources:
+      - firewall-for-ai-official
+    attributes:
+      website: https://developers.cloudflare.com/waf/detections/ai-security-for-apps/
+    summary: Cloudflare documents security detections on live requests to AI applications as a feature of its WAF.
+    aliases:
+      - Firewall for AI
+  - id: rubrik-security-cloud
+    type: product
+    name: Rubrik Security Cloud
+    sources:
+      - rubrik-security-cloud-official
+    attributes:
+      website: https://docs.rubrik.com/en-us/index.html
+    summary: Rubrik documents data protection and recovery in Rubrik Security Cloud.
+  - id: veeam-backup-replication
+    type: product
+    name: Veeam Backup & Replication
+    sources:
+      - veeam-backup-replication-official
+    attributes:
+      website: https://www.veeam.com/products/veeam-data-platform/backup-recovery

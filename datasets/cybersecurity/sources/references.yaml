@@ -1,0 +1,303 @@
+sources:
+  - id: atlas-taxonomy
+    title: NIST Cybersecurity Framework
+    url: https://www.nist.gov/cyberframework
+  - id: palo-alto-networks-official
+    title: Palo Alto Networks official website
+    url: https://www.paloaltonetworks.com
+  - id: cortex-cloud-official
+    title: Cortex Cloud official documentation
+    url: https://www.paloaltonetworks.com/blog/2025/02/announcing-innovations-cortex-cloud/
+    checked: 2026-12-11
+  - id: cortex-xsiam-official
+    title: Cortex XSIAM official documentation
+    url: https://www.paloaltonetworks.com/cortex/cortex-xsiam
+  - id: cortex-xsoar-official
+    title: Cortex XSOAR official documentation
+    url: https://www.paloaltonetworks.com/cortex/cortex-xsoar
+  - id: cortex-xdr-official
+    title: Cortex XDR official documentation
+    url: https://www.paloaltonetworks.com/cortex/cortex-xdr
+  - id: cortex-xpanse-official
+    title: Cortex Xpanse official documentation
+    url: https://www.paloaltonetworks.com/cortex/cortex-xpanse
+  - id: prisma-sase-official
+    title: Prisma SASE official documentation
+    url: https://www.paloaltonetworks.com/sase
+  - id: prisma-airs-official
+    title: Prisma AIRS official documentation
+    url: https://www.paloaltonetworks.com/ai-security/prisma-airs
+    checked: 2026-12-11
+  - id: cycode-official
+    title: Cycode official website
+    url: https://cycode.com/
+  - id: cycode-aspm-official
+    title: Cycode ASPM official documentation
+    url: https://cycode.com/aspm-application-security-posture-management/
+    checked: 2026-12-11
+  - id: armorcode-official
+    title: ArmorCode official website
+    url: https://www.armorcode.com/
+  - id: armorcode-aspm-official
+    title: ArmorCode ASPM official documentation
+    url: https://www.armorcode.com/application-security-posture-management
+    checked: 2026-12-11
+  - id: apiiro-official
+    title: Apiiro official website
+    url: https://apiiro.com/
+  - id: apiiro-platform-official
+    title: Apiiro Platform official documentation
+    url: https://apiiro.com/product/aspm/
+    checked: 2026-12-11
+  - id: legit-security-official
+    title: Legit Security official website
+    url: https://www.legitsecurity.com/
+  - id: legit-aspm-official
+    title: Legit Security ASPM official documentation
+    url: https://www.legitsecurity.com/
+    checked: 2026-12-11
+  - id: snyk-official
+    title: Snyk official website
+    url: https://snyk.io/
+  - id: snyk-code-official
+    title: Snyk Code official documentation
+    url: https://snyk.io/product/snyk-code/
+  - id: snyk-open-source-official
+    title: Snyk Open Source official documentation
+    url: https://snyk.io/product/open-source-security-management/
+  - id: snyk-iac-official
+    title: Snyk Infrastructure as Code official documentation
+    url: https://snyk.io/product/infrastructure-as-code-security/
+  - id: veracode-official
+    title: Veracode official website
+    url: https://www.veracode.com/
+  - id: veracode-static-official
+    title: Veracode Static Analysis official documentation
+    url: https://www.veracode.com/blog/static-analysis-for-risk-management/
+  - id: veracode-dynamic-official
+    title: Veracode Dynamic Analysis official documentation
+    url: https://www.veracode.com/products/dynamic-analysis-dast/
+  - id: checkmarx-official
+    title: Checkmarx official website
+    url: https://checkmarx.com/
+  - id: checkmarx-one-official
+    title: Checkmarx One official documentation
+    url: https://checkmarx.com/checkmarx-one/
+  - id: port-swigger-official
+    title: PortSwigger official website
+    url: https://portswigger.net/
+  - id: burp-suite-dast-official
+    title: Burp Suite DAST official documentation
+    url: https://portswigger.net/burp/dast
+  - id: gitguardian-official
+    title: GitGuardian official website
+    url: https://www.gitguardian.com/
+  - id: gitguardian-secrets-official
+    title: GitGuardian Secrets Detection official documentation
+    url: https://docs.gitguardian.com/internal-monitoring/core-concepts/how-internal-monitoring-works
+    checked: 2026-12-11
+  - id: github-official
+    title: GitHub official website
+    url: https://github.com/
+  - id: github-code-security-official
+    title: GitHub Code Security official documentation
+    url: https://docs.github.com/en/code-security/getting-started/github-security-features
+  - id: github-secret-protection-official
+    title: GitHub Secret Protection official documentation
+    url: https://docs.github.com/en/code-security/getting-started/github-security-features
+  - id: chainguard-official
+    title: Chainguard official website
+    url: https://www.chainguard.dev/
+  - id: chainguard-images-official
+    title: Chainguard Images official documentation
+    url: https://www.chainguard.dev/products/containers
+  - id: salt-security-official
+    title: Salt Security official website
+    url: https://salt.security/
+  - id: salt-api-protection-official
+    title: Salt API Protection Platform official documentation
+    url: https://salt.security/
+  - id: wiz-official
+    title: Wiz official website
+    url: https://www.wiz.io/
+  - id: wiz-cloud-official
+    title: Wiz Cloud official documentation
+    url: https://www.wiz.io/platform/wiz-cloud
+    checked: 2026-12-11
+  - id: wiz-code-official
+    title: Wiz Code official documentation
+    url: https://www.wiz.io/solutions/aspm
+    checked: 2026-12-11
+  - id: microsoft-official
+    title: Microsoft official website
+    url: https://www.microsoft.com/
+  - id: defender-for-cloud-official
+    title: Microsoft Defender for Cloud official documentation
+    url: https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction
+    checked: 2026-12-11
+  - id: microsoft-sentinel-official
+    title: Microsoft Sentinel official documentation
+    url: https://learn.microsoft.com/en-us/azure/sentinel/overview
+  - id: defender-for-endpoint-official
+    title: Microsoft Defender for Endpoint official documentation
+    url: https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-endpoint
+  - id: defender-xdr-official
+    title: Microsoft Defender XDR official documentation
+    url: https://learn.microsoft.com/en-us/defender-xdr/microsoft-365-defender
+  - id: entra-id-official
+    title: Microsoft Entra ID official documentation
+    url: https://learn.microsoft.com/en-us/entra/fundamentals/whatis
+  - id: aws-official
+    title: Amazon Web Services official website
+    url: https://aws.amazon.com/
+  - id: amazon-guardduty-official
+    title: Amazon GuardDuty official documentation
+    url: https://aws.amazon.com/guardduty/
+  - id: amazon-inspector-official
+    title: Amazon Inspector official documentation
+    url: https://aws.amazon.com/inspector/
+  - id: aws-backup-official
+    title: AWS Backup official documentation
+    url: https://aws.amazon.com/backup/
+  - id: google-cloud-official
+    title: Google Cloud official website
+    url: https://cloud.google.com/
+  - id: security-command-center-official
+    title: Security Command Center official documentation
+    url: https://cloud.google.com/security/products/security-command-center
+  - id: google-security-operations-official
+    title: Google Security Operations official documentation
+    url: https://cloud.google.com/security/products/security-operations
+  - id: splunk-official
+    title: Splunk official website
+    url: https://www.splunk.com/
+  - id: splunk-es-official
+    title: Splunk Enterprise Security official documentation
+    url: https://help.splunk.com/en/splunk-enterprise-security-8/user-guide/8.4/introduction/about-splunk-enterprise-security
+    checked: 2026-12-11
+  - id: splunk-soar-official
+    title: Splunk SOAR official documentation
+    url: https://www.splunk.com/en_us/products/splunk-security-orchestration-and-automation.html
+  - id: elastic-official
+    title: Elastic official website
+    url: https://www.elastic.co/
+  - id: elastic-security-official
+    title: Elastic Security official documentation
+    url: https://www.elastic.co/security
+  - id: crowdstrike-official
+    title: CrowdStrike official website
+    url: https://www.crowdstrike.com/
+  - id: falcon-insight-official
+    title: Falcon Insight XDR official documentation
+    url: https://www.crowdstrike.com/en-us/platform/endpoint-security/falcon-insight-xdr/
+  - id: falcon-next-gen-siem-official
+    title: Falcon Next-Gen SIEM official documentation
+    url: https://www.crowdstrike.com/en-us/platform/next-gen-siem/
+  - id: sentinelone-official
+    title: SentinelOne official website
+    url: https://www.sentinelone.com/
+  - id: singularity-endpoint-official
+    title: Singularity Endpoint official documentation
+    url: https://www.sentinelone.com/resources/datasheets/singularity-endpoint/
+    checked: 2026-12-11
+  - id: tenable-official
+    title: Tenable official website
+    url: https://www.tenable.com/
+  - id: tenable-vm-official
+    title: Tenable Vulnerability Management official documentation
+    url: https://www.tenable.com/products/vulnerability-management
+  - id: censys-official
+    title: Censys official website
+    url: https://censys.com/
+  - id: censys-asm-official
+    title: Censys Attack Surface Management official documentation
+    url: https://censys.com/product/attack-surface-management/
+  - id: okta-official
+    title: Okta official website
+    url: https://www.okta.com/
+  - id: okta-workforce-identity-official
+    title: Okta Workforce Identity official documentation
+    url: https://help.okta.com/oie/en-us/content/topics/identity-engine/oie-get-started.htm
+  - id: auth0-official
+    title: Auth0 official website
+    url: https://auth0.com/
+  - id: auth0-platform-official
+    title: Auth0 Platform official documentation
+    url: https://auth0.com/
+  - id: delinea-official
+    title: Delinea official website
+    url: https://delinea.com/
+  - id: delinea-secret-server-official
+    title: Delinea Secret Server official documentation
+    url: https://delinea.com/products/secret-server
+  - id: zscaler-official
+    title: Zscaler official website
+    url: https://www.zscaler.com/
+  - id: zscaler-zero-trust-exchange-official
+    title: Zscaler Zero Trust Exchange official documentation
+    url: https://www.zscaler.com/products-and-solutions/zero-trust-exchange-zte
+  - id: fortinet-official
+    title: Fortinet official website
+    url: https://www.fortinet.com/
+  - id: fortigate-official
+    title: FortiGate NGFW official documentation
+    url: https://www.fortinet.com/products/next-generation-firewall
+  - id: fortisase-official
+    title: FortiSASE official documentation
+    url: https://www.fortinet.com/products/sase
+  - id: cisco-official
+    title: Cisco official website
+    url: https://www.cisco.com/
+  - id: cisco-secure-firewall-official
+    title: Cisco Secure Firewall official documentation
+    url: https://www.cisco.com/c/en/us/products/collateral/security/firewalls/secure-firewall-3100-series-ds.html
+  - id: varonis-official
+    title: Varonis official website
+    url: https://www.varonis.com/
+  - id: varonis-dspm-official
+    title: Varonis DSPM official documentation
+    url: https://www.varonis.com/platform/dspm
+    checked: 2026-12-11
+  - id: cloudflare-official
+    title: Cloudflare official website
+    url: https://www.cloudflare.com/
+  - id: cloudflare-api-shield-official
+    title: Cloudflare API Shield official documentation
+    url: https://developers.cloudflare.com/api-shield/
+  - id: firewall-for-ai-official
+    title: Cloudflare AI Security for Apps documentation
+    url: https://developers.cloudflare.com/waf/detections/ai-security-for-apps/
+    checked: 2026-12-11
+  - id: rubrik-official
+    title: Rubrik official website
+    url: https://www.rubrik.com/
+  - id: rubrik-security-cloud-official
+    title: Rubrik Security Cloud official documentation
+    url: https://docs.rubrik.com/en-us/index.html
+    checked: 2026-12-11
+  - id: veeam-official
+    title: Veeam official website
+    url: https://www.veeam.com/
+  - id: veeam-backup-replication-official
+    title: Veeam Backup & Replication official documentation
+    url: https://www.veeam.com/products/veeam-data-platform/backup-recovery
+  - id: wiz-ownership
+    title: Google Cloud completes acquisition of Wiz
+    url: https://cloud.google.com/blog/products/identity-security/google-completes-acquisition-of-wiz
+    checked: 2026-12-11
+  - id: splunk-ownership
+    title: Cisco completes acquisition of Splunk
+    url: https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2024/m03/cisco-completes-acquisition-of-splunk.html
+    checked: 2026-12-11
+  - id: auth0-ownership
+    title: Okta completes acquisition of Auth0
+    url: https://auth0.com/blog/okta-acquisition-announcement/
+    checked: 2026-12-11
+  - id: github-ownership
+    title: Microsoft completes GitHub acquisition
+    url: https://blogs.microsoft.com/blog/2018/10/26/microsoft-completes-github-acquisition/
+    checked: 2026-12-11
+  - id: palo-alto-2026-10k
+    title: Palo Alto Networks 2026 annual report
+    url: https://investors.paloaltonetworks.com/static-files/f2f15200-725b-44cc-9988-4fdacf624c98
+    checked: 2026-12-11

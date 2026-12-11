@@ -1,0 +1,28 @@
+{
+  "name": "cyberverse-workspace",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.18.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "data": "tsx scripts/compile.ts",
+    "dev": "pnpm data && pnpm --filter @atlas/explorer dev",
+    "check": "tsc --noEmit",
+    "test": "tsx --test scripts/*.test.ts",
+    "build": "pnpm data && pnpm check && pnpm --filter @atlas/explorer build",
+    "preview": "pnpm --filter @atlas/explorer preview",
+    "benchmark": "tsx scripts/benchmark.ts",
+    "test:browser": "node scripts/browser-test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2"
+  },
+  "dependencies": {
+    "@atlas/dataset": "workspace:*",
+    "@atlas/graph": "workspace:*"
+  }
+}

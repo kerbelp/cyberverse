@@ -1,4 +1,4 @@
-import { Component, StrictMode, Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react'
+import { Component, StrictMode, Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
@@ -45,7 +45,7 @@ class SceneBoundary extends Component<{ children: ReactNode; onFailure: () => vo
 function Explorer({ graph, catalog, webgl, useList }: {
   graph: Graph; catalog: Catalog; webgl: boolean; useList: () => void;
 }) {
-  const { destination, motion, coverage, links, map, navigate } = useAtlas()
+  const { destination, motion, coverage, links, map, view, navigate } = useAtlas()
   const pathKey = destination.path.join('/')
   const path = useMemo(() => graph.normalize({ dataset: graph.dataset.id, path: pathKey.split('/').filter(Boolean) }).path,
     [graph, pathKey])
@@ -60,6 +60,10 @@ function Explorer({ graph, catalog, webgl, useList }: {
   const websiteTitle = graph.dataset.name
   const [showSettings, setShowSettings] = useState(false)
   const showMap = webgl && map
+  const breadcrumb = useRef<HTMLElement>(null)
+  useEffect(() => {
+    if (breadcrumb.current) breadcrumb.current.scrollLeft = breadcrumb.current.scrollWidth
+  }, [pathKey])
 
   const counts = useMemo(() => {
     const count = new Map<string, number>()
@@ -82,16 +86,19 @@ function Explorer({ graph, catalog, webgl, useList }: {
           (event.target instanceof HTMLElement && event.target.closest('input, textarea, select, button, [contenteditable]'))) return
       const keys: Record<string, Command> = {
         '+': 'in', '=': 'in', '-': 'out', '0': 'reset',
-        ArrowLeft: 'pan-left', ArrowRight: 'pan-right', ArrowUp: 'pan-up', ArrowDown: 'pan-down',
+        ArrowLeft: 'pan-left', ArrowRight: 'pan-right',
+        ArrowUp: view === 'pilot' ? 'in' : 'pan-up', ArrowDown: view === 'pilot' ? 'out' : 'pan-down',
+        ...(view === 'pilot' ? { w: 'in', s: 'out', a: 'pan-left', d: 'pan-right' } as const : {}),
       }
-      if (showMap && keys[event.key]) {
+      const command = keys[event.key] ?? keys[event.key.toLowerCase()]
+      if (showMap && command) {
         event.preventDefault()
-        issue(keys[event.key])
+        issue(command)
       } else if (event.key === 'Escape' && path.length) move(path.slice(0, -1))
     }
     window.addEventListener('keydown', key)
     return () => window.removeEventListener('keydown', key)
-  }, [showMap, issue, move, path])
+  }, [showMap, issue, move, path, view])
 
   async function share() {
     const url = new URL(destinationUrl({ dataset: graph.dataset.id, path, capability }), location.href)
@@ -131,6 +138,12 @@ function Explorer({ graph, catalog, webgl, useList }: {
           {showSettings && <div className="settings-menu">
             <label><input type="checkbox" checked={links} onChange={event => useAtlas.setState({ links: event.target.checked })} /> Show relationships</label>
             <label><input type="checkbox" checked={motion} onChange={event => useAtlas.setState({ motion: event.target.checked })} /> Animate the map</label>
+            {showMap && <label className="sizing-control">Camera
+              <select value={view} onChange={event => useAtlas.setState({ view: event.target.value === 'orbit' ? 'orbit' : 'pilot' })}>
+                <option value="pilot">First person</option>
+                <option value="orbit">Orbit</option>
+              </select>
+            </label>}
             {graph.dataset.sizing && <label className="sizing-control">Object size
               <select value={coverage ? 'coverage' : 'equal'} onChange={event => useAtlas.setState({ coverage: event.target.value === 'coverage' })}>
                 <option value="equal">Equal</option>
@@ -141,7 +154,7 @@ function Explorer({ graph, catalog, webgl, useList }: {
         </div>
       </div>
     </header>
-    <nav className="breadcrumbs" aria-label="Current location">
+    <nav className="breadcrumbs" ref={breadcrumb} aria-label="Current location">
       {path.length > 0 && <button className="icon-button back" aria-label="Up one level" title="Up one level"
         onClick={() => move(path.slice(0, -1))}><ArrowLeft size={15} /></button>}
       <button className="crumb" onClick={() => move([])} aria-current={!path.length ? 'location' : undefined}>
@@ -157,7 +170,7 @@ function Explorer({ graph, catalog, webgl, useList }: {
     {showMap && <div className="universe-map" aria-label="Interactive 3D atlas">
       <SceneBoundary onFailure={useList}><Suspense fallback={<div className="map-loading" role="status">Loading 3D atlas…</div>}>
         <Universe graph={graph} path={path} capability={capability} motion={motion} coverage={coverage} links={links}
-          navigation={command} onSelect={move} onFailure={useList} />
+          mode={view} navigation={command} onSelect={move} onFailure={useList} />
       </Suspense></SceneBoundary>
     </div>}
 
@@ -180,13 +193,19 @@ function Explorer({ graph, catalog, webgl, useList }: {
       <section><NodeList graph={graph} nodes={graph.children()} onSelect={select} /></section>
     </aside>}
     {node && <Inspector key={node.id} graph={graph} node={node} path={path}
-      capability={capability} onSelect={select} onCapability={id => move(path, id)} links={links} coverage={coverage} />}
+      capability={capability} onSelect={select} onCapability={id => move(path, id)} links={links} coverage={coverage} compactPreview={showMap} />}
 
     <footer className="map-footer">
       <div className="view-caption">
         <span className="view-rule" />
-        {showMap ? <span><span className="pointer-help">Drag to orbit <i /> Scroll to zoom</span><span className="touch-help">Drag to orbit <i /> Pinch to zoom</span></span>
-          : <span>Catalog view</span>}
+        {showMap ? <span>
+          <span className="pointer-help">{view === 'pilot'
+            ? <>Drag to look <i /> Scroll<span className="keyboard-hint"> or WASD</span> to move</>
+            : <>Drag to orbit <i /> Scroll to zoom</>}</span>
+          <span className="touch-help">{view === 'pilot'
+            ? <>Drag to look <i /> Pinch to move</>
+            : <>Drag to orbit <i /> Pinch to zoom</>}</span>
+        </span> : <span>Catalog view</span>}
         {coverage && <span className="sizing-legend">Size · {graph.dataset.sizing?.label} · Smallest if unknown</span>}
       </div>
       <div className="map-actions">
@@ -195,8 +214,8 @@ function Explorer({ graph, catalog, webgl, useList }: {
           {showMap ? <List size={17} /> : <Orbit size={17} />}
         </button>}
         {showMap && <div className="zoom-controls">
-          <button className="icon-button" title="Zoom in" aria-label="Zoom in" onClick={() => issue('in')}><Plus size={17} /></button>
-          <button className="icon-button" title="Zoom out" aria-label="Zoom out" onClick={() => issue('out')}><Minus size={17} /></button>
+          <button className="icon-button" title={view === 'pilot' ? 'Move closer' : 'Zoom in'} aria-label={view === 'pilot' ? 'Move closer' : 'Zoom in'} onClick={() => issue('in')}><Plus size={17} /></button>
+          <button className="icon-button" title={view === 'pilot' ? 'Move back' : 'Zoom out'} aria-label={view === 'pilot' ? 'Move back' : 'Zoom out'} onClick={() => issue('out')}><Minus size={17} /></button>
           <button className="icon-button" title="Recenter map" aria-label="Recenter map" onClick={() => issue('reset')}><Crosshair size={17} /></button>
         </div>}
         <button className="icon-button" title="Copy share link" aria-label="Copy share link" onClick={() => void share()}><Share2 size={16} /></button>

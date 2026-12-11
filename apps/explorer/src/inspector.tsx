@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { ArrowDownRight, ArrowUpRight, ChevronRight, Crosshair } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { ArrowDownRight, ArrowUpRight, ChevronRight, Crosshair, ChevronDown, ChevronUp } from 'lucide-react'
 import type { Graph, GraphNode, Path } from '@atlas/graph'
 
 function References({ ids, graph }: { ids: readonly string[]; graph: Graph }) {
@@ -28,10 +28,11 @@ export function NodeList({ nodes, graph, onSelect }: {
   </>
 }
 
-export function Inspector({ graph, node, path, capability, onSelect, onCapability, links, coverage }: {
+export function Inspector({ graph, node, path, capability, onSelect, onCapability, links, coverage, compactPreview }: {
   graph: Graph; node: GraphNode; path: Path; capability?: string; onSelect: (id: string) => void;
-  onCapability: (id: string) => void; links: boolean; coverage: boolean;
+  onCapability: (id: string) => void; links: boolean; coverage: boolean; compactPreview: boolean;
 }) {
+  const [expanded, setExpanded] = useState(false)
   const children = graph.children(node.id)
   const visual = graph.visual(node)
   const capabilities = graph.capabilities(node.id)
@@ -45,17 +46,29 @@ export function Inspector({ graph, node, path, capability, onSelect, onCapabilit
   const weight = covered.length || null
   const website = node.attributes.website
 
-  return <aside className="inspector" aria-label="Entity details" style={{ '--entity-color': color } as React.CSSProperties}>
+  useEffect(() => {
+    if (!compactPreview) setExpanded(true)
+  }, [compactPreview])
+
+  return <aside className={`inspector ${compactPreview && !expanded ? 'inspector-peek' : ''}`} aria-label="Entity details" style={{ '--entity-color': color } as React.CSSProperties}>
     <div className="inspector-header">
       <div className="eyebrow"><Crosshair size={13} /> {visual.label}</div>
       <h1 id="explorer-heading" tabIndex={-1}>{node.shortName ?? node.name}</h1>
+      {compactPreview && <button className="inspector-toggle" aria-expanded={expanded} aria-controls="inspector-content"
+        onClick={() => setExpanded(value => !value)}>
+        Details {expanded ? <ChevronDown size={15} /> : <ChevronUp size={15} />}
+      </button>}
+    </div>
+    <div id="inspector-content">
+      {(node.shortName || node.summary || typeof website === 'string' || (coverage && graph.dataset.sizing?.type === node.type)) && <div className="inspector-summary">
       {node.shortName && <p className="full-name">{node.name}</p>}
       {node.summary && <p>{node.summary}</p>}
       {typeof website === 'string' && /^https?:\/\//.test(website) &&
         <a className="official" href={website} target="_blank" rel="noreferrer">Official site <ArrowUpRight size={13} /></a>}
       {coverage && graph.dataset.sizing?.type === node.type &&
         <p className="meta"><span>{graph.dataset.sizing.label}</span> {weight ?? 'Unknown'}</p>}
-    </div>
+      </div>}
+
     {children.length > 0 && <section>
       <h2>{graph.visual(children[0]).plural} <span>{children.length}</span></h2>
       <NodeList nodes={children} graph={graph} onSelect={onSelect} />
@@ -103,5 +116,6 @@ export function Inspector({ graph, node, path, capability, onSelect, onCapabilit
       </ul>
     </section>}
     {node.sources.length > 0 && <section><h2>Sources</h2><References ids={node.sources} graph={graph} /></section>}
+    </div>
   </aside>
 }

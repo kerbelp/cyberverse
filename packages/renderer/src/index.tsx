@@ -1,15 +1,17 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { CameraControls, CameraControlsImpl } from '@react-three/drei'
 import { Bloom, EffectComposer } from '@react-three/postprocessing'
 import { AdditiveBlending, BackSide, BufferGeometry, Line, LineDashedMaterial, MathUtils, Vector3 } from 'three'
+import type { Group } from 'three'
 import type { Graph, GraphNode, Path } from '@atlas/graph'
 import { Body, DeepField } from './celestial.tsx'
+import { Flight, type FlightRef, type FlightStatus, type Navigation } from './flight.tsx'
+import { FlightDust } from './flight-dust.tsx'
+import { placeMarker, type Rect } from './markers.ts'
 import { family, levelScale, orbitOffset, seed, trace, type Placement, type Point } from './layout.ts'
 
 export type { Point }
 
-type Navigation = { kind: 'in' | 'out' | 'reset' | 'pan-left' | 'pan-right' | 'pan-up' | 'pan-down'; sequence: number }
 interface SceneProps {
   graph: Graph
   path: Path
@@ -17,6 +19,7 @@ interface SceneProps {
   coverage: boolean
   links: boolean
   motion: boolean
+  mode: 'pilot' | 'orbit'
   navigation: Navigation
   onSelect: (path: Path) => void
   onFailure: () => void
@@ -99,89 +102,84 @@ function Orbits({ center, unit, home }: { center: Point; unit: number; home: boo
 
 type MarkerElements = Map<string, HTMLButtonElement>
 
-function LabelPositions({ items, unit, elements, orbitCenter }: {
+function LabelPositions({ items, unit, elements, orbitCenter, status, stage }: {
   items: Placement[]; unit: number; elements: MarkerElements; orbitCenter?: Point;
+  status: FlightRef; stage: string;
 }) {
   const projection = useMemo(() => new Vector3(), [])
+  const canvas = useThree(state => state.gl.domElement)
+  const invalidate = useThree(state => state.invalidate)
+  const obstacles = useRef<{ bounds: Rect; occupied: Rect[]; sizes: Map<string, { width: number; height: number }> }>(null)
+
+  useLayoutEffect(() => {
+    const explorer = canvas.closest('.explorer')
+    if (!explorer) return
+    const topbar = explorer.querySelector('.breadcrumbs')
+    const footer = explorer.querySelector('.map-footer')
+    const panels = [...explorer.querySelectorAll('.intro, .inspector')]
+    function measure() {
+      const viewport = canvas.getBoundingClientRect()
+      const bounds = {
+        left: 9, right: viewport.width - 9,
+        top: (topbar?.getBoundingClientRect().bottom ?? viewport.top + 64) - viewport.top + 9,
+        bottom: (footer?.getBoundingClientRect().top ?? viewport.bottom) - viewport.top - 5,
+      }
+      const occupied = panels.map(panel => {
+        const rect = panel.getBoundingClientRect()
+        return { left: rect.left - viewport.left, top: rect.top - viewport.top,
+          right: rect.right - viewport.left, bottom: rect.bottom - viewport.top }
+      })
+      const sizes = new Map([...elements].map(([id, el]) => [id, { width: el.offsetWidth, height: el.offsetHeight }]))
+      obstacles.current = { bounds, occupied, sizes }
+      invalidate()
+    }
+    const observer = new ResizeObserver(measure)
+    for (const element of [canvas, topbar, footer, ...panels, ...elements.values()]) {
+      if (element) observer.observe(element)
+    }
+    measure()
+    return () => observer.disconnect()
+  }, [canvas, elements, invalidate, items, stage])
+
   useFrame(({ camera, size, clock }) => {
-    const used: { x: number; y: number; width: number }[] = []
+    const layout = obstacles.current
+    if (!layout) return
+    const placed = [...layout.occupied]
     for (const item of items) {
       const label = elements.get(item.node.id)
-      if (!label) continue
+      const dimensions = layout.sizes.get(item.node.id)
+      if (!label || !dimensions?.width) continue
       const phase = (seed(item.node.id) % 100) * 0.0628
-      const [px, py, pz] = orbitCenter ? orbitOffset(item.position, orbitCenter, clock.elapsedTime, phase) : item.position
-      projection.set(px, py - 2.75 * unit, pz).project(camera)
-      const markerX = (projection.x + 1) * size.width / 2
-      const markerY = (1 - projection.y) * size.height / 2
-      const compact = size.width < 760
-      const width = Math.min(190, 26 + (item.node.shortName ?? item.node.name).length * 6.1)
-      const x = compact ? MathUtils.clamp(markerX, width / 2 + 8, size.width - width / 2 - 8) : markerX
-      const placements = compact ? [markerY, markerY + 21, markerY - 26] : [markerY]
-      const y = placements.find(y => y > (compact ? 148 : 80) && y < size.height - 72 &&
-        used.every(other => Math.abs(x - other.x) > (width + other.width) / 2 + 7 || Math.abs(y - other.y) > 26))
-      const visible = y !== undefined && projection.z > -1 && projection.z < 1 &&
-        markerX > 0 && markerX < size.width && x > width / 2 + 6 && x < size.width - width / 2 - 6
-      if (visible) used.push({ x, y, width })
-      const visibility = visible ? 'visible' : 'hidden'
-      if (visible) label.style.transform = `translate3d(${Math.round(x)}px,${Math.round(y)}px,0) translate(-50%,-50%)`
+      const point = orbitCenter ? orbitOffset(item.position, orbitCenter, clock.elapsedTime, phase) : item.position
+      projection.set(point[0], point[1] - 1.4 * unit, point[2]).project(camera)
+      const x = (projection.x + 1) * size.width / 2
+      const y = (1 - projection.y) * size.height / 2
+      const rect = !status.current.active && projection.z > -1 && projection.z < 1
+        ? placeMarker(x, y, dimensions.width, dimensions.height, layout.bounds, placed, size.width < 760)
+        : undefined
+      const visibility = rect ? 'visible' : 'hidden'
+      if (rect) {
+        placed.push(rect)
+        const transform = `translate3d(${Math.round(rect.left)}px,${Math.round(rect.top)}px,0)`
+        const attachX = MathUtils.clamp(x, rect.left + 7, rect.right - 7)
+        const attachY = y < rect.top ? rect.top : rect.bottom
+        const dx = x - attachX
+        const dy = y - attachY
+        const length = Math.hypot(dx, dy)
+        const leader = label.firstElementChild as HTMLElement
+        if (length > 14) {
+          leader.style.display = 'block'
+          leader.style.width = `${Math.round(length)}px`
+          leader.style.transform = `translate(${Math.round(attachX - rect.left)}px,${Math.round(attachY - rect.top)}px) rotate(${Math.atan2(dy, dx)}rad)`
+        } else if (leader.style.display !== 'none') {
+          leader.style.display = 'none'
+        }
+        if (label.style.transform !== transform) label.style.transform = transform
+      }
       if (label.style.visibility !== visibility) label.style.visibility = visibility
     }
   })
   return null
-}
-
-function Flight({ center, unit, home, navigation, motion }: {
-  center: Point; unit: number; home: boolean; navigation: Navigation; motion: boolean;
-}) {
-  const controls = useRef<CameraControlsImpl>(null)
-  const fixed = useMemo(() => new Vector3(), [])
-  const size = useThree(state => state.size)
-  const mounted = useRef(false)
-  const compact = size.width < 760
-  const aspect = size.width / Math.max(size.height, 1)
-  const fit = Math.max(compact ? 84 : 79, (compact ? 85 : home ? 104 : 92) / (0.78 * aspect))
-  const shift = compact ? 0 : home ? -11 : 9.5
-  const height = home ? (compact ? -14 : -1.5) : (compact ? -8 : 0)
-  useLayoutEffect(() => {
-    const control = controls.current
-    if (!control) return
-    const [x, y, z] = center
-    control.smoothTime = 0.69
-    const tx = x + shift * unit
-    const ty = y + height * unit
-    void control.setLookAt(tx, ty + unit * 1.45, z + fit * unit, tx, ty, z, mounted.current && motion)
-    mounted.current = true
-  }, [center, unit, shift, height, fit, motion])
-
-  useEffect(() => {
-    const control = controls.current
-    if (!control || navigation.sequence === 0) return
-    if (navigation.kind === 'reset') {
-      const [x, y, z] = center
-      void control.setLookAt(x + shift * unit, y + (height + 1.45) * unit, z + fit * unit,
-        x + shift * unit, y + height * unit, z, motion)
-    } else if (navigation.kind === 'in' || navigation.kind === 'out') {
-      void control.dolly(control.distance * (navigation.kind === 'in' ? 0.18 : -0.22), motion)
-    } else {
-      const amount = control.distance * 0.065
-      const direction = navigation.kind
-      void control.truck(direction === 'pan-left' ? -amount : direction === 'pan-right' ? amount : 0,
-        direction === 'pan-up' ? amount : direction === 'pan-down' ? -amount : 0, motion)
-    }
-    // Apply the command only when the operator issues it.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [navigation])
-  useFrame(({ camera }) => {
-    controls.current?.getTarget(fixed)
-    const near = MathUtils.clamp(camera.position.distanceTo(fixed) * 0.0012, 0.0000001, 0.09)
-    if (Math.abs(near - camera.near) > Math.max(0.00000001, near * 0.08)) {
-      camera.near = near
-      camera.updateProjectionMatrix()
-    }
-  })
-  return <CameraControls ref={controls} minDistance={0.000002} maxDistance={500}
-    dollySpeed={0.58} azimuthRotateSpeed={0.48} polarRotateSpeed={0.48}
-    draggingSmoothTime={motion ? 0.12 : 0.01} />
 }
 
 function useSceneModel({ graph, path, capability, links }: SceneProps) {
@@ -203,20 +201,55 @@ function useSceneModel({ graph, path, capability, links }: SceneProps) {
     }
     return children.slice(0, 64)
   }, [children, contrast, selectedPeers, graph, path, center])
-  return { active, center, lineage, nearby, parentColor, unit }
+  const key = path.join('/')
+  return useMemo(() => ({ active, center, lineage, nearby, parentColor, unit, key }),
+    [active, center, lineage, nearby, parentColor, unit, key])
 }
 
 function objectColor(graph: Graph, node: GraphNode, parentColor?: string) {
   return node.color ?? parentColor ?? graph.visual(node).color
 }
 
-function Objects({ graph, coverage, links, motion, navigation, onSelect, model, onHover, hot, elements }: SceneProps & {
-  model: ReturnType<typeof useSceneModel>;
+type SceneModel = ReturnType<typeof useSceneModel>
+
+function bodyScale(graph: Graph, unit: number, node: GraphNode, coverage: boolean, home: boolean) {
+  const metric = coverage ? graph.coverage(node) : null
+  const size = !coverage || graph.dataset.sizing?.type !== node.type ? 1
+    : metric === null ? 0.72 : 0.78 + Math.min(Math.log2(1 + metric), 4) * 0.23
+  return unit * size * (home ? 1.12 : 1)
+}
+
+function ArrivalBody({ status, from, to, children }: {
+  status: FlightRef; from: number; to: number; children: React.ReactNode;
+}) {
+  const group = useRef<Group>(null)
+  useFrame(() => {
+    const progress = MathUtils.smootherstep(status.current.progress, 0.17, 0.94)
+    group.current?.scale.setScalar(MathUtils.lerp(from, to, progress))
+  })
+  return <group ref={group} scale={to}>{children}</group>
+}
+
+function ProgressMeter({ status, bar }: { status: FlightRef; bar: React.RefObject<HTMLDivElement | null> }) {
+  useFrame(() => {
+    if (bar.current) bar.current.style.transform = `scaleX(${status.current.progress})`
+  })
+  return null
+}
+
+function Objects({ graph, coverage, links, motion, mode, navigation, onSelect, model,
+  onHover, hot, elements, departure, status, onTravel, meter }: SceneProps & {
+  model: SceneModel;
+  departure?: SceneModel;
+  status: FlightRef;
+  onTravel: (active: boolean) => void;
+  meter: React.RefObject<HTMLDivElement | null>;
   onHover: (id?: string) => void;
   hot?: string;
   elements: MarkerElements;
 }) {
-  const { active, center, lineage, nearby, parentColor, unit } = model
+  const { active, center, lineage, nearby, parentColor, unit, key } = model
+  const labels = useMemo(() => nearby.slice(0, 30), [nearby])
   const routes = useMemo(() => nearby.filter(item => active || item.node.id === hot).map(item => {
     const points = Array.from({ length: 29 }, (_, index): Point => {
       const t = index / 28
@@ -229,31 +262,47 @@ function Objects({ graph, coverage, links, motion, navigation, onSelect, model, 
   const root = !active
   const activeGlyph = active && graph.visual(active.node).glyph
   const previous = lineage.at(-2)
-  const activeScale = activeGlyph === 'galaxy' ? unit * 0.67 : unit * (nearby.length ? 2.25 : 4.15)
+  const activeScale = unit * (activeGlyph === 'galaxy' ? 0.85 : activeGlyph === 'planet' ? 4.1 : nearby.length ? 2.9 : 4.15)
+  const appearedInDeparture = departure && departure.nearby.some(item => item.path.join('/') === key)
+  const arrivalFromScale = active && departure && appearedInDeparture
+    ? bodyScale(graph, departure.unit, active.node, coverage, !departure.active)
+    : activeScale
+  const behind = departure?.nearby.filter(item => {
+    const pathKey = item.path.join('/')
+    return pathKey !== key && pathKey !== previous?.path.join('/') && !nearby.some(node => node.path.join('/') === pathKey)
+  }).slice(0, 27) ?? []
 
   return <>
     <Sky />
     <DeepField motion={motion} />
-    <Flight center={center} unit={unit} home={root} motion={motion} navigation={navigation} />
+    <Flight center={center} unit={unit} home={root} motion={motion} navigation={navigation}
+      mode={mode} status={status} onTravel={onTravel} />
+    <FlightDust status={status} />
+    <ProgressMeter status={status} bar={meter} />
     <Orbits center={center} unit={unit} home={root} />
+    {departure && behind.map(item => <Body key={`departure/${item.path.join('/')}`} id={item.node.id}
+      position={item.position} color={objectColor(graph, item.node, departure.parentColor)} glyph={graph.visual(item.node).glyph}
+      scale={bodyScale(graph, departure.unit, item.node, coverage, !departure.active)} motion={false} />)}
     {previous && active && <Body key={previous.path.join('/')} id={previous.node.id}
       position={previous.position} color={tint(previous.node)} glyph={graph.visual(previous.node).glyph}
       scale={levelScale(previous.path.length) * 0.8} motion={false} />}
     {links && routes.map(route => <Dashes key={route.id} points={route.points}
       unit={unit} color={parentColor ?? '#9fa7ef'} opacity={route.id === hot ? 0.72 : 0.32} animated={motion} />)}
-    {active && activeGlyph && <Body key={active.path.join('/')} id={active.node.id}
-      position={center} color={tint(active.node)} glyph={activeGlyph} scale={activeScale} motion={motion} focused />}
+    {active && activeGlyph && <group key={key} position={center}>
+      <ArrivalBody status={status} from={arrivalFromScale} to={activeScale}>
+        <Body id={active.node.id} position={[0, 0, 0]} color={tint(active.node)}
+          glyph={activeGlyph} scale={1} motion={motion} focused />
+      </ArrivalBody>
+    </group>}
     {nearby.map(item => {
       const color = tint(item.node)
-      const metric = coverage ? graph.coverage(item.node) : null
       const glyph = graph.visual(item.node).glyph
-      const size = !coverage || graph.dataset.sizing?.type !== item.node.type ? 1
-        : metric === null ? 0.72 : 0.78 + Math.min(Math.log2(1 + metric), 4) * 0.23
       return <Body key={item.path.join('/')} id={item.node.id} color={color} glyph={glyph} position={item.position}
-        scale={unit * size * (root ? 1.12 : 1)} motion={motion} focused={hot === item.node.id} orbitCenter={root ? undefined : center} onSelect={() => onSelect(item.path)}
+        scale={bodyScale(graph, unit, item.node, coverage, root)} motion={motion} focused={hot === item.node.id} orbitCenter={root ? undefined : center} onSelect={() => onSelect(item.path)}
         onHover={over => onHover(over ? item.node.id : undefined)} />
     })}
-    <LabelPositions items={nearby.slice(0, 30)} unit={unit} elements={elements} orbitCenter={motion && !root ? center : undefined} />
+    <LabelPositions items={labels} unit={unit} elements={elements} status={status} stage={key}
+      orbitCenter={motion && !root ? center : undefined} />
   </>
 }
 
@@ -294,14 +343,36 @@ export default function Universe(props: SceneProps) {
   const [hot, setHot] = useState<string>()
   const elements = useMemo<MarkerElements>(() => new Map(), [])
   const model = useSceneModel(props)
+  const previous = useRef(model)
+  const status = useRef<FlightStatus>({ active: false, progress: 1, thrust: 0 })
+  const meter = useRef<HTMLDivElement>(null)
+  const [departure, setDeparture] = useState<SceneModel>()
+  const [flying, setFlying] = useState(false)
+  useLayoutEffect(() => {
+    if (props.motion && previous.current.key !== model.key) setDeparture(previous.current)
+    previous.current = model
+  }, [model, props.motion])
+  const onTravel = useCallback((active: boolean) => {
+    setFlying(active)
+    if (!active) setDeparture(undefined)
+  }, [])
+
   return <>
     <Canvas dpr={[1, 1.5]} frameloop={props.motion ? 'always' : 'demand'} className="atlas-canvas"
       gl={{ alpha: false, antialias: window.devicePixelRatio < 1.6, powerPreference: 'high-performance' }}
       camera={{ position: [-11, 1, 79], fov: 43, near: 0.03, far: 1600 }}>
-      <Objects {...props} model={model} hot={hot} onHover={setHot} elements={elements} />
+      <Objects {...props} model={model} hot={hot} onHover={setHot} elements={elements}
+        departure={departure} status={status} onTravel={onTravel} meter={meter} />
       <AdaptiveCanvas motion={props.motion} onFailure={props.onFailure} />
       <StellarBloom />
     </Canvas>
+    {flying && <div className="flight-overlay" role="status">
+      <span className="flight-sight" aria-hidden="true" />
+      <div className="flight-readout">
+        <span>{model.active ? `Flying to ${model.active.node.shortName ?? model.active.node.name}` : 'Returning to the universe'}</span>
+        <div className="flight-meter" aria-hidden="true"><div ref={meter} /></div>
+      </div>
+    </div>}
     <div className="map-marker-layer">
       {model.nearby.slice(0, 30).map(item => <button key={item.path.join('/')}
         ref={element => {
@@ -312,8 +383,9 @@ export default function Universe(props: SceneProps) {
         style={{ '--entity-color': objectColor(props.graph, item.node, model.parentColor) } as React.CSSProperties}
         onClick={() => props.onSelect(item.path)} onPointerEnter={() => setHot(item.node.id)}
         onPointerLeave={() => setHot(undefined)} data-node={item.node.id} title={item.node.name}>
-        <span className="map-label-marker" />
-        {item.node.shortName ?? item.node.name}
+        <span className="map-label-leader" aria-hidden="true" />
+        <span className="map-label-marker" aria-hidden="true" />
+        <span>{item.node.shortName ?? item.node.name}</span>
       </button>)}
     </div>
   </>

@@ -10,7 +10,7 @@
     "data": "tsx scripts/compile.ts",
     "dev": "pnpm data && pnpm --filter @atlas/explorer dev",
     "check": "tsc --noEmit",
-    "test": "tsx --test scripts/*.test.ts",
+    "test": "tsx --test scripts/*.test.ts packages/renderer/tests/*.test.ts",
     "build": "pnpm data && pnpm check && pnpm --filter @atlas/explorer build",
     "preview": "pnpm --filter @atlas/explorer preview",
     "benchmark": "tsx scripts/benchmark.ts",

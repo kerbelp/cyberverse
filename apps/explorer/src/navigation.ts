@@ -10,6 +10,7 @@ interface State {
   coverage: boolean
   links: boolean
   map: boolean
+  view: 'pilot' | 'orbit'
   navigate: (destination: Destination) => void
   restore: () => void
 }
@@ -20,6 +21,7 @@ export const useAtlas = create<State>(set => ({
   coverage: false,
   links: true,
   map: true,
+  view: 'pilot',
   navigate: destination => {
     const hash = destinationUrl(destination)
     if (location.hash !== hash) history.pushState({}, '', hash)

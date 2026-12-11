@@ -46,6 +46,8 @@ try {
   browser('wait', '--fn', 'document.querySelectorAll(".map-label").length === 9 && !!document.querySelector("canvas")')
   reference('heading', overview)
   click('Start exploring')
+  browser('wait', '--fn', '!!document.querySelector(".flight-overlay")', '--timeout', '6000')
+  browser('wait', '--fn', '!document.querySelector(".flight-overlay") && document.querySelector(".inspector h1")?.textContent === "Application Security"', '--timeout', '8500')
   reference('heading', 'Application Security')
   click('ASPM', panel)
   reference('heading', 'ASPM')
@@ -88,7 +90,34 @@ try {
   browser('eval', 'document.querySelector("canvas").getContext("webgl2").getExtension("WEBGL_lose_context").loseContext()')
   browser('wait', '--fn', '!document.querySelector("canvas")', '--timeout', '6000')
   reference('heading', 'Immune Research A')
-  console.log('Browser navigation, peer switching, history, deep links, search, dataset switching, catalog view and WebGL context-loss fallback passed.')
+  browser('set', 'viewport', '393', '852')
+  browser('open', new URL('?verify=mobile' + productRoute + '?cap=cnapp', base).href)
+  const labelsFit = `(() => {
+    const labels = [...document.querySelectorAll(".map-label")].filter(label => getComputedStyle(label).visibility === "visible");
+    const inspector = document.querySelector(".inspector");
+    if (!inspector || labels.length < 1) return false;
+    const overlap = (a, b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+    const panel = inspector.getBoundingClientRect();
+    return labels.every((label, index) => {
+      const rectangle = label.getBoundingClientRect();
+      return rectangle.left >= 0 && rectangle.right <= innerWidth && rectangle.height >= 30 &&
+        parseFloat(getComputedStyle(label).fontSize) >= 12 && !overlap(rectangle, panel) &&
+        labels.slice(0, index).every(previous => !overlap(rectangle, previous.getBoundingClientRect()));
+    });
+  })()`
+  browser('wait', '--fn', labelsFit, '--timeout', '7000')
+  click('Details', panel)
+  reference('button', 'Filter peers by CNAPP', '.overlap')
+  browser('wait', '--fn', labelsFit, '--timeout', '7000')
+  browser('set', 'viewport', '320', '640')
+  browser('wait', '--fn', labelsFit, '--timeout', '7000')
+  browser('set', 'media', 'reduced-motion')
+  click('Up one level')
+  reference('heading', 'Palo Alto Networks')
+  assert.ok(!browser('snapshot', '-i').snapshot.includes('Flying to'))
+  browser('wait', '--fn', '!document.querySelector(".flight-overlay") && !!document.querySelector("canvas")', '--timeout', '6000')
+
+  console.log('Browser navigation, peer switching, history, deep links, search, dataset switching, WebGL fallback, mobile marker layout and reduced motion passed.')
 } finally {
   browser('close')
 }
